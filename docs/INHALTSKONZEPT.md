@@ -1,9 +1,52 @@
-# Inhaltskonzept KAVOTEC (Phase 1)
+# Inhaltskonzept Kavotec (Phase 1)
 
-Stand: 23.11.2026 · Status: **Entwurf zur Abnahme**
+Stand: 23.11.2026 · Status: **Entwurf, Antworten zum Fragenkatalog eingearbeitet**
 
 Grundlage: Auswertung der jetzigen kavotec.de (abgerufen am 23.11.2026), `MASTER-PROMPT.md`, `PROJECT-PLAN.md`.
 Alle Titel, Descriptions und Überschriften unten sind Vorschläge. Fachliche Aussagen kommen nur auf die Website, wenn sie von der alten Seite stammen oder in Teil 5 bestätigt werden.
+
+---
+
+## Teil 0: Antworten vom 23.11.2026 (verbindlich)
+
+Grundregel: **Zu allen Punkten ohne Antwort macht die Website keine Angaben.** Es werden keine Details erfunden oder vermutet.
+
+| Nr. | Thema | Entscheidung |
+|---|---|---|
+| A1 | Schreibweise | „Kavotec“ im Text, „Kavotec GmbH“ für den Firmennamen |
+| A2 | Fax | wird angegeben: 0 61 31 / 14 38 779 |
+| A3 | Register, USt | Amtsgericht Mainz, HRB 44508 · USt-IdNr. DE287407925 aktuell |
+| A4 bis A8 | Gründung, Team, Ausstattung, Mitgliedschaften, Garantie | keine Angaben, Abschnitte entfallen (keine Teamseite, keine Garantieaussagen) |
+| A9 | Einzugsgebiet | Mainz, Wiesbaden und Rhein-Main (nur im Fließtext, keine Ortsseiten) |
+| A10, A11 | Fotos, Logo-Vektor | werden nachgeliefert |
+| A12, A13 | Search Console, Social Media | nicht vorhanden |
+| A14 | Pflege | Der Kunde darf auch Unternehmensdaten (Adresse, Telefon usw.) ändern |
+| B4 | Ersatzwagen | **ja, es gibt Ersatzwagen** |
+| B1 bis B3, B5 | Versicherung, Kostenvoranschlag, Gutachter, Dauer | keine Angaben |
+| C, D | Lackierung, Karosserie im Detail | keine Angaben über die alte Website hinaus |
+| E1 | Autoglas | **wird selbst angeboten** |
+| E2 bis E4 | Kalibrierung, Teilkasko, Dauer | keine Angaben |
+| F1 | Sportwagen | Erfahrung u. a. mit Porsche (nur im Text nennen, keine Logos) |
+| F2, F3, G, H1 bis H3, H5 | Sportwagen-, Restaurierungs- und Fahrzeugbau-Details | keine Angaben über die alte Website hinaus |
+| H4 | Fahrzeugbau Kunden | Gewerbe- und Privatkunden |
+| K1 bis K3 | Karriere | keine Details. Nur eine kleine Sektion im unteren Bereich der Startseite mit Verweis auf info@kavotec.de, kein Button, keine eigene Seite |
+| Startseite | H1 im Video | „Fahrzeuglackiererei in Mainz“ |
+| Projekte | Bereich „Normale Autos“ | heißt „Alltagsfahrzeuge“ |
+| Bewertungen | Sterne, Anzahl | keine Sterne · Profil hat 62 Bewertungen (Stand 23.11.2026) |
+| Formular | Foto-Upload | nein |
+| Kontakt | Karte | Zwei-Klick-Lösung: Karte lädt erst nach Klick |
+| Farben | Martini | abgewandelt, nur als Nebenakzent |
+| Schrift | Eurostile | keine Lizenz: ähnliche freie Schrift, lokal eingebunden, nie über Google Fonts |
+| Recht | Impressum, Datenschutz | werden von mir erstellt (Hinweis: ersetzt keine Rechtsberatung) |
+| Hosting | Hoster, Domain | Hoster noch offen · neue Seite ersetzt die alte unter kavotec.de |
+| IPv6 | Fehler der jetzigen Domain | kümmert sich die Projektverantwortliche selbst |
+
+Folgen für die Gliederung in Teil 4:
+- **Über uns** wird kurz: Wer wir sind (belegte Aussagen aus Teil 1.4), Geschäftsführer David Kaczmarek (ohne Foto, solange keins da ist), Arbeitsweise, Einzugsgebiet. Keine Geschichte, kein Team, keine Mitgliedschaften.
+- **Unfallinstandsetzung:** Ersatzwagen als belegter Vorteil. Versicherung, Kosten, Gutachter und Dauer werden nicht behauptet; die Seite lädt dazu ein, das im Gespräch zu klären.
+- **FAQs** enthalten nur zwei Arten von Antworten: belegte Aussagen über Kavotec, oder allgemeine, sachlich richtige Fachinformation ohne Versprechen über Kavotec (z. B. wann eine Scheibe getauscht werden muss). Fragen, die nur Kavotec beantworten kann (Kosten, Dauer, Garantie), entfallen.
+- **Karriere:** kleine Sektion statt Block mit Stellen und Button.
+- **Fragenkatalog Teil 5:** gilt als beantwortet. Später gelieferte Antworten werden eingearbeitet.
 
 ---
 
@@ -33,14 +76,14 @@ SEO-Schwächen heute: Jede Unterseite hat dieselbe H1, die eigentlichen Themen s
 
 | Angabe | alte Website | Master-Prompt | Ergebnis |
 |---|---|---|---|
-| Firma | KAVOTEC GmbH | Kavotec GmbH | Schreibweise festlegen, siehe Frage A1 |
+| Firma | KAVOTEC GmbH | Kavotec GmbH | im Text „Kavotec GmbH“ (entschieden) |
 | Adresse | Industriestraße 2, 55120 Mainz | gleich | ✓ |
 | Telefon | 0 61 31 / 14 38 776 | +49 6131 1438776 | ✓ gleiche Nummer |
-| Fax | 0 61 31 / 14 38 779 | nicht genannt | siehe Frage A2 |
+| Fax | 0 61 31 / 14 38 779 | nicht genannt | wird angegeben (entschieden) |
 | E-Mail | info@kavotec.de | info@kavotec.de (entschieden) | ✓ |
 | Geschäftsführer | David Kaczmarek | gleich | ✓ |
-| USt-IdNr. | DE287407925 | nicht genannt | übernehmen, bitte bestätigen |
-| Registergericht, HRB | **fehlt** | fehlt | Pflichtangabe für eine GmbH, siehe Frage A3 |
+| USt-IdNr. | DE287407925 | nicht genannt | aktuell (bestätigt) |
+| Registergericht, HRB | **fehlt** | Amtsgericht Mainz, HRB 44508 | ✓ (bestätigt) |
 
 ### 1.4 Belegte Aussagen der alten Website (wiederverwendbar)
 Diese Aussagen stammen vom Kunden selbst und dürfen, neu formuliert, wieder verwendet werden:
@@ -96,7 +139,7 @@ Vor dem Livegang zusätzlich in der Google Search Console prüfen, ob dort weite
 │   ├── /restaurierung/
 │   └── /fahrzeuginstandsetzung/
 ├── /projekte/                      Projekte (Blog)
-│   ├── /projekte/alltagsfahrzeuge/ (Name offen, siehe Plan F5)
+│   ├── /projekte/alltagsfahrzeuge/ (Name: Alltagsfahrzeuge)
 │   ├── /projekte/sportwagen/
 │   ├── /projekte/oldtimer/
 │   └── /projekt/<name>/            einzelnes Projekt
@@ -135,7 +178,7 @@ Hinweis: „Fahrzeuginstandsetzung“ wird im Alltag oft wie „Unfallinstandset
 Abkürzungen: **T** = SEO-Titel (Ziel unter 60 Zeichen), **D** = Meta-Description (Ziel unter 155 Zeichen). Wo eine Aussage noch bestätigt werden muss, steht ein Verweis auf Teil 5.
 
 ### 4.1 Startseite `/`
-- **T:** Fahrzeuglackiererei Mainz · Lack & Karosserie | KAVOTEC
+- **T:** Fahrzeuglackiererei Mainz · Lack & Karosserie | Kavotec
 - **D:** Ihre Fahrzeuglackiererei in Mainz: Lackierung, Unfallinstandsetzung, Karosseriearbeiten und Oldtimer-Restaurierung. Jetzt anrufen oder Anfrage senden.
 - **H1:** „Fahrzeuglackiererei in Mainz“ (Vorschlag). Die H1 steht fest im Code der Video-Sektion, da Texte zum Video nicht bearbeitbar sein sollen. Siehe Frage A12.
 
@@ -143,7 +186,7 @@ Sektionen:
 1. **Higgsfield-Scroll-Video** mit H1 und kurzer Einleitung (fest im Code)
 2. **Zwei Einstiege für die Zielgruppen**, ungleich gewichtet: „Unfall gehabt?“ → Unfallinstandsetzung · „Auto neu lackieren?“ → Fahrzeuglackierung
 3. **Leistungen**: alle 7 Leistungen als große Bildliste mit kurzer Zeile und Link, Link zur Übersicht
-4. **Warum KAVOTEC**: 3 bis 5 belegte Merkmale (z. B. Wasserbasislacke, Instandsetzung nach Herstellervorgaben, Erfahrung mit Oldtimern)
+4. **Warum Kavotec**: 3 bis 5 belegte Merkmale (z. B. Wasserbasislacke, Instandsetzung nach Herstellervorgaben, Erfahrung mit Oldtimern)
 5. **Aktuelle Projekte**: die 3 neuesten Projekte, Link zu `/projekte/`
 6. **Über uns kurz**: Bild von Werkstatt oder Team, 2 bis 3 Sätze, Link zu „Über uns“
 7. **Google-Bewertungen**: 3 Bewertungen mit Datum, Gesamtzahl, Link zum Profil
@@ -151,7 +194,7 @@ Sektionen:
 9. **Karriere** (unten): kurzer Text, offene Stellen oder Initiativbewerbung, CTA
 
 ### 4.2 Leistungen `/leistungen/`
-- **T:** Leistungen der Kfz-Werkstatt in Mainz | KAVOTEC
+- **T:** Leistungen der Kfz-Werkstatt in Mainz | Kavotec
 - **D:** Lackierung, Unfallinstandsetzung, Karosseriearbeiten, Autoglas, Sportwagenlackierung, Restaurierung und Fahrzeugbau in Mainz. Alle Leistungen im Überblick.
 - **H1:** Unsere Leistungen
 - Sektionen: kurze Einleitung · je Leistung ein Abschnitt mit Bild, 2 bis 3 Sätzen und Link · Kontakt-CTA
@@ -166,32 +209,32 @@ Sektionen:
 6. Abschluss-CTA: Telefon, E-Mail, Formular
 
 ### 4.4 Unfallinstandsetzung `/unfallinstandsetzung-mainz/`
-- **T:** Unfallinstandsetzung Mainz · Unfallreparatur | KAVOTEC
-- **D:** Unfallschaden in Mainz? KAVOTEC repariert Ihr Fahrzeug fachgerecht nach Herstellervorgaben, von der Karosserie bis zur Lackierung. Jetzt Termin anfragen.
+- **T:** Unfallinstandsetzung Mainz · Unfallreparatur | Kavotec
+- **D:** Unfallschaden in Mainz? Kavotec repariert Ihr Fahrzeug fachgerecht nach Herstellervorgaben, von der Karosserie bis zur Lackierung. Jetzt Termin anfragen.
 - **H1:** Unfallinstandsetzung in Mainz
 - H2-Themen: Was nach einem Unfall zu tun ist · Ablauf der Reparatur · Abwicklung mit der Versicherung (B1) · Richtbank und Karosserie · Lackierung nach der Reparatur
 - FAQ-Themen: Kosten und Kostenvoranschlag (B2) · Abrechnung mit Haftpflicht- bzw. Kaskoversicherung (B1) · Zusammenarbeit mit Gutachtern (B3) · Ersatzfahrzeug (B4) · Dauer (B5) · Kann jeder Schaden vollständig repariert werden?
 - Links: Karosseriearbeiten, Fahrzeuglackierung, Autoglas
 
 ### 4.5 Fahrzeuglackierung `/lackierung/`
-- **T:** Fahrzeuglackierung Mainz · Autolackiererei | KAVOTEC
-- **D:** Auto lackieren lassen in Mainz: Teil- und Komplettlackierung mit hochwertigen Wasserbasislacken. Beratung zu Farbe und Ablauf bei KAVOTEC.
+- **T:** Fahrzeuglackierung Mainz · Autolackiererei | Kavotec
+- **D:** Auto lackieren lassen in Mainz: Teil- und Komplettlackierung mit hochwertigen Wasserbasislacken. Beratung zu Farbe und Ablauf bei Kavotec.
 - **H1:** Fahrzeuglackierung in Mainz
 - H2-Themen: Teil-, Komplett- und Einzellackierung · Vorbereitung und Grundierung · Wasserbasislacke · Farbtonfindung (C1) · Ablauf
 - FAQ-Themen: Wie läuft eine Fahrzeuglackierung ab? · Dauer (C2) · Kosten (B2) · Welche Farben und Effekte sind möglich? (C3) · Kleine Kratzer ausbessern (Spot-Repair, C4) · Garantie (A8)
 - Links: Sportwagenlackierung, Unfallinstandsetzung, Karosseriearbeiten
 
 ### 4.6 Karosseriearbeiten `/karosseriearbeiten-mainz/`
-- **T:** Karosseriewerkstatt Mainz · Karosseriearbeiten | KAVOTEC
-- **D:** Karosseriewerkstatt in Mainz: Dellen, Rost, Richtbankarbeiten und Neuaufbau von Karosserien. Fachgerechte Karosseriereparatur bei KAVOTEC.
+- **T:** Karosseriewerkstatt Mainz · Karosseriearbeiten | Kavotec
+- **D:** Karosseriewerkstatt in Mainz: Dellen, Rost, Richtbankarbeiten und Neuaufbau von Karosserien. Fachgerechte Karosseriereparatur bei Kavotec.
 - **H1:** Karosseriewerkstatt in Mainz
 - H2-Themen: Dellen und Beulen (D1) · Rost und Schweißarbeiten (D2) · Richtbankarbeiten · Neuaufbau von Karosserien · Materialien (Stahl, Aluminium, D3)
 - FAQ-Themen: Dellen ohne Lackieren entfernen? (D1) · Rost dauerhaft beseitigen (D2) · Aluminiumkarosserien (D3) · Kosten (B2)
 - Links: Unfallinstandsetzung, Fahrzeuglackierung, Restaurierung
 
 ### 4.7 Autoglas `/autoglas-mainz/`
-- **T:** Autoglas Mainz · Steinschlag & Scheibentausch | KAVOTEC
-- **D:** Steinschlag oder gerissene Scheibe? Autoglas-Reparatur und Scheibentausch in Mainz bei KAVOTEC. Jetzt Termin vereinbaren.
+- **T:** Autoglas Mainz · Steinschlag & Scheibentausch | Kavotec
+- **D:** Steinschlag oder gerissene Scheibe? Autoglas-Reparatur und Scheibentausch in Mainz bei Kavotec. Jetzt Termin vereinbaren.
 - **H1:** Autoglas in Mainz
 - H2-Themen: Steinschlagreparatur · Scheibentausch · Kalibrierung von Assistenzsystemen (E2) · Abrechnung mit der Teilkasko (E3)
 - FAQ-Themen: Wann reparieren, wann tauschen? · Übernimmt die Teilkasko die Kosten? (E3) · Dauer (E4) · Kalibrierung (E2)
@@ -199,31 +242,31 @@ Sektionen:
 - **Hinweis:** Autoglas kommt auf der alten Website nicht vor. Bitte bestätigen, dass ihr das anbietet und in welchem Umfang (E1).
 
 ### 4.8 Sportwagenlackierung `/sportwagenlackierung-mainz/`
-- **T:** Sportwagenlackierung Mainz · Premium-Lackierung | KAVOTEC
-- **D:** Sportwagen lackieren lassen in Mainz: sorgfältige Lackierung für Sport- und Premiumfahrzeuge, auch Sonderfarbtöne. Beratung bei KAVOTEC.
+- **T:** Sportwagenlackierung Mainz · Premium-Lackierung | Kavotec
+- **D:** Sportwagen lackieren lassen in Mainz: sorgfältige Lackierung für Sport- und Premiumfahrzeuge, auch Sonderfarbtöne. Beratung bei Kavotec.
 - **H1:** Sportwagenlackierung in Mainz
 - H2-Themen: Besondere Anforderungen bei Sportwagen · Originalfarbtöne und Sonderlacke (F2) · Vorbereitung und Finish · Lackschutz (F3)
 - FAQ-Themen: Welche Fahrzeuge? (F1) · Originalfarbton treffen (F2) · Lackschutz, Folie oder Versiegelung (F3) · Dauer und Kosten
 - Links: Fahrzeuglackierung, Karosseriearbeiten, Projekte › Sportwagen
 
 ### 4.9 Fahrzeugrestaurierung `/restaurierung/`
-- **T:** Fahrzeugrestaurierung Mainz · Oldtimerrestaurierung | KAVOTEC
-- **D:** Oldtimer restaurieren lassen in Mainz: Strahlen, Konservierung, Karosserie, Lack und Innenraum, mit möglichst viel Originalsubstanz. KAVOTEC berät Sie.
+- **T:** Fahrzeugrestaurierung Mainz · Oldtimerrestaurierung | Kavotec
+- **D:** Oldtimer restaurieren lassen in Mainz: Strahlen, Konservierung, Karosserie, Lack und Innenraum, mit möglichst viel Originalsubstanz. Kavotec berät Sie.
 - **H1:** Fahrzeugrestaurierung in Mainz
 - H2-Themen: Unser Anspruch: Originalsubstanz erhalten · Eis- und Sandstrahlen · Karosserie und Lack · Technik und Innenausstattung (G3) · Hohlraumkonservierung und Versiegelung · Ablauf einer Restaurierung
 - FAQ-Themen: Welche Fahrzeuge restauriert ihr? (G1) · Teil- oder Vollrestaurierung (G2) · Dauer · H-Kennzeichen (G4) · Dokumentation (G5)
 - Links: Karosseriearbeiten, Fahrzeuglackierung, Projekte › Oldtimer
 
 ### 4.10 Fahrzeuginstandsetzung `/fahrzeuginstandsetzung/`
-- **T:** Fahrzeuginstandsetzung Mainz · Aufbauten & Anhänger | KAVOTEC
-- **D:** Fahrzeuginstandsetzung in Mainz nach Herstellervorgaben: Aufbauten, Anhänger und Fahrzeugeinrichtungen. Individuelle Lösungen von KAVOTEC.
+- **T:** Fahrzeuginstandsetzung Mainz · Aufbauten & Anhänger | Kavotec
+- **D:** Fahrzeuginstandsetzung in Mainz nach Herstellervorgaben: Aufbauten, Anhänger und Fahrzeugeinrichtungen. Individuelle Lösungen von Kavotec.
 - **H1:** Fahrzeuginstandsetzung in Mainz
 - H2-Themen: Aufbauten (H1) · Anhänger (H2) · Fahrzeugeinrichtungen (H3) · Instandsetzung nach Herstellervorgaben
 - FAQ-Themen: Für welche Fahrzeuge? (H4) · Einzelanfertigungen · Abnahme und Zulassung (H5)
 - Links: Karosseriearbeiten, Fahrzeuglackierung
 
 ### 4.11 Projekte `/projekte/`
-- **T:** Projekte aus unserer Werkstatt in Mainz | KAVOTEC
+- **T:** Projekte aus unserer Werkstatt in Mainz | Kavotec
 - **D:** Echte Projekte aus unserer Werkstatt in Mainz: vom Ausgangszustand bis zum Ergebnis. Alltagsfahrzeuge, Sportwagen und Oldtimer.
 - **H1:** Unsere Projekte
 - Aufbau: Einleitung · Filter Alle / Alltagsfahrzeuge / Sportwagen / Oldtimer · Projektkacheln mit Titelbild, Fahrzeug, Leistungen · Paginierung
@@ -232,19 +275,19 @@ Sektionen:
 - Startinhalt: nur echte Projekte mit Fotos von euch (A10). Ohne Material bleibt der Bereich bis zum Livegang mit einem Hinweis leer oder wird erst später verlinkt.
 
 ### 4.12 Über uns `/ueber-uns/`
-- **T:** Über uns · Lackierbetrieb in Mainz | KAVOTEC
-- **D:** Lernen Sie KAVOTEC kennen: Karosserie- und Fahrzeuglackierbetrieb in Mainz unter der Leitung von David Kaczmarek.
-- **H1:** Über KAVOTEC
+- **T:** Über uns · Lackierbetrieb in Mainz | Kavotec
+- **D:** Lernen Sie Kavotec kennen: Karosserie- und Fahrzeuglackierbetrieb in Mainz unter der Leitung von David Kaczmarek.
+- **H1:** Über Kavotec
 - Sektionen: Geschichte und Gründung (A4) · Geschäftsführer David Kaczmarek mit Foto · Team (A5) · Werkstatt und Ausstattung (A6) · Werte und Arbeitsweise · Mitgliedschaften und Qualifikationen (A7) · Karriere-Hinweis · CTA
 
 ### 4.13 Kontakt `/kontakt/`
-- **T:** Kontakt · KAVOTEC Fahrzeuglackiererei Mainz
-- **D:** So erreichen Sie KAVOTEC in Mainz: Telefon +49 6131 1438776, E-Mail info@kavotec.de, Industriestraße 2. Oder schreiben Sie uns direkt über das Formular.
+- **T:** Kontakt · Kavotec Fahrzeuglackiererei Mainz
+- **D:** So erreichen Sie Kavotec in Mainz: Telefon +49 6131 1438776, E-Mail info@kavotec.de, Industriestraße 2. Oder schreiben Sie uns direkt über das Formular.
 - **H1:** Kontakt
 - Sektionen: Telefon, E-Mail, Adresse, Ansprechpartner · Kontaktformular · Anfahrt (Link zu Google Maps oder Zwei-Klick-Karte, Plan F16) · Gebäudefoto (falls echt)
 
 ### 4.14 Impressum und Datenschutz
-- Beide bleiben indexierbar, aber ohne SEO-Aufwand. Titel: „Impressum | KAVOTEC“, „Datenschutz | KAVOTEC“.
+- Beide bleiben indexierbar, aber ohne SEO-Aufwand. Titel: „Impressum | Kavotec“, „Datenschutz | Kavotec“.
 - Impressum: Angaben nach § 5 DDG, Registergericht und HRB (A3), USt-IdNr., Hinweis zur Verbraucherstreitbeilegung nach § 36 VSBG, kein Link mehr zur abgeschalteten EU-Plattform
 - Datenschutz: neuer Text passend zur neuen Seite (Plan F4)
 
@@ -255,7 +298,7 @@ Sektionen:
 Ohne diese Angaben schreibe ich die betroffenen Absätze und FAQs nicht. Kurze Stichworte reichen.
 
 ### A: Unternehmen allgemein
-- **A1** Schreibweise im Text: „KAVOTEC“ (wie im Logo) oder „Kavotec“?
+- **A1** Schreibweise im Text: „Kavotec“ (wie im Logo) oder „Kavotec“?
 - **A2** Fax 0 61 31 / 14 38 779 weiterhin angeben?
 - **A3** Registergericht und HRB-Nummer? USt-IdNr. DE287407925 noch aktuell?
 - **A4** Gründungsjahr bzw. seit wann gibt es den Betrieb? Gibt es eine kurze Geschichte?

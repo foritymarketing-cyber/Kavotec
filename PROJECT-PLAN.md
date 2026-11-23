@@ -140,7 +140,7 @@ Alle Seiten sind normale WordPress-Seiten, die aus eigenen Sektions-Blöcken zus
 - Übersicht im Blog-Stil mit Filter nach Bereich, Paginierung, Projekt-Auszug auf Startseite und Leistungsseiten
 
 ### 3.3 Globale Daten
-Eine Einstellungsseite im Plugin hält Unternehmensdaten (Name, Adresse, Telefon, E-Mail, Google-Profil-Link, Social Links). Header, Footer, Kontaktbereiche und strukturierte Daten lesen daraus, damit NAP-Daten überall identisch sind. Diese Seite ist nur für den Entwickler bzw. Admin sichtbar, siehe F14.
+Eine Einstellungsseite im Plugin hält Unternehmensdaten (Name, Adresse, Telefon, E-Mail, Google-Profil-Link, Social Links). Header, Footer, Kontaktbereiche und strukturierte Daten lesen daraus, damit NAP-Daten überall identisch sind. Die Redaktionsrolle des Kunden darf diese Daten ändern (F14).
 
 ### 3.4 Eigene Blöcke (Entwurf)
 | Block | Zweck |
@@ -155,7 +155,7 @@ Eine Einstellungsseite im Plugin hält Unternehmensdaten (Name, Adresse, Telefon
 | Vorher-nachher | Schieberegler mit zwei Bildern |
 | FAQ | Fragen und Antworten, erzeugt FAQPage-Schema nur wenn sichtbar |
 | Google-Bewertungen | 3 Bewertungen, Anzahl, Datum, Link, Regeln aus Abschnitt 5.3 fest im Code |
-| Karriere | Text, offene Stellen, CTA (Ziel siehe F7) |
+| Karriere | kleine Sektion mit Text und Verweis auf info@kavotec.de (F7) |
 | Kontaktbereich (CTA) | Abschluss jeder Leistungsseite, Daten aus 3.3 |
 | Kontaktformular | siehe 5.4 |
 
@@ -217,7 +217,7 @@ Gestaltung, Abstände und Animationen dieser Blöcke stehen im Code, nicht in Bl
 
 ### 5.3 Google-Bewertungen
 - Die 3 Bewertungen werden manuell im Block gepflegt (Name bzw. Kürzel, Text, Datum), keine Live-Einbindung über die Google-API. Damit werden beim Seitenaufruf keine Daten an Google übertragen.
-- Gesamtzahl der Bewertungen und „Stand“-Datum als Felder; der Block zeigt das Datum immer mit an
+- Gesamtzahl der Bewertungen (aktuell 62) und „Stand“-Datum als Felder; der Block zeigt das Datum immer mit an. Keine Sterne (F6).
 - Link „Alle Bewertungen auf Google ansehen“ zum Unternehmensprofil, `rel="noopener noreferrer"`
 - Fest im Code: keine Sterne neben dem Google-Namen oder Google-Logo. Ob eine Sternebewertung an anderer Stelle (z. B. je Bewertung) gezeigt werden darf, siehe F6.
 - Kein `AggregateRating`-Schema für eigene Bewertungen (Google wertet selbst gesetzte Bewertungsauszeichnungen für LocalBusiness nicht und kann sie als Spam einstufen).
@@ -346,23 +346,23 @@ Jede Phase endet mit der Selbstprüfung aus `CLAUDE.md` (Sicherheit, Recht, Mark
 - ~~**F15** `CLAUDE.md` für WordPress anpassen~~ freigegeben und umgesetzt
 
 **Vor Phase 3**
-- **F8** Gibt es echte Fotos von Werkstatt, Team und Projekten, ein Logo als Vektordatei und eine Bildmarke für das Favicon?
-- **F10** Martini-Farben verwenden (abgewandelt, nur als Nebenakzent) oder nur Anthrazit plus `#F2B705`?
-- **F11** Gibt es eine Webfont-Lizenz für Eurostile (welche Schnitte)? Falls nicht: Lizenz kaufen oder ähnliche lizenzfreie Schrift?
+- ~~**F8**~~ Fotos und Logo-Vektor werden nachgeliefert. Alte Frage: Gibt es echte Fotos von Werkstatt, Team und Projekten, ein Logo als Vektordatei und eine Bildmarke für das Favicon?
+- ~~**F10**~~ entschieden: abgewandelt, nur Nebenakzent. Alte Frage: Martini-Farben verwenden (abgewandelt, nur als Nebenakzent) oder nur Anthrazit plus `#F2B705`?
+- ~~**F11**~~ entschieden: ähnliche freie Schrift, lokal, nie Google Fonts. Alte Frage: Gibt es eine Webfont-Lizenz für Eurostile (welche Schnitte)? Falls nicht: Lizenz kaufen oder ähnliche lizenzfreie Schrift?
 
 **Vor Phase 4**
 - **F9** Wann kommt das Higgsfield-Video, wie lang ist es, in welcher Auflösung, und was zeigt es? Sollen Überschrift und Text darüber liegen, und wenn ja, welche?
 
 **Vor Phase 5 und 6**
-- **F5** Bezeichnungen und URLs der Projektbereiche: z. B. `/projekte/alltagsfahrzeuge/`, `/projekte/sportwagen/`, `/projekte/oldtimer/`. Passt „Normale Autos“ als sichtbarer Name, oder lieber „Alltagsfahrzeuge“?
-- **F6** Sollen bei den 3 Bewertungen Sterne je Bewertung angezeigt werden (nicht neben Google-Name/Logo)?
-- **F7** Karriere: Gibt es konkrete Stellen? Führt der CTA auf eine eigene Karriereseite, eine E-Mail oder das Kontaktformular?
-- **F13** Soll das Formular Foto-Uploads (z. B. Unfallschaden) erlauben? Das erhöht den Aufwand bei Sicherheit und Datenschutz.
-- **F14** Wer pflegt die Website beim Kunden, und braucht diese Person Zugriff auf die Unternehmensdaten (Adresse, Telefon) oder ändert die nur der Entwickler?
-- **F17** SEO-Felder selbst im Plugin (schlank, genau passend) oder etabliertes Plugin wie Yoast oder Rank Math?
+- ~~**F5**~~ entschieden: „Alltagsfahrzeuge“, `/projekte/alltagsfahrzeuge/`. Alte Frage: Bezeichnungen und URLs der Projektbereiche: z. B. `/projekte/alltagsfahrzeuge/`, `/projekte/sportwagen/`, `/projekte/oldtimer/`. Passt „Normale Autos“ als sichtbarer Name, oder lieber „Alltagsfahrzeuge“?
+- ~~**F6**~~ entschieden: keine Sterne, 62 Bewertungen. Alte Frage: Sollen bei den 3 Bewertungen Sterne je Bewertung angezeigt werden (nicht neben Google-Name/Logo)?
+- ~~**F7**~~ entschieden: kleine Sektion unten auf der Startseite mit Verweis auf info@kavotec.de. Alte Frage: Karriere: Gibt es konkrete Stellen? Führt der CTA auf eine eigene Karriereseite, eine E-Mail oder das Kontaktformular?
+- ~~**F13**~~ entschieden: kein Upload. Alte Frage: Soll das Formular Foto-Uploads (z. B. Unfallschaden) erlauben? Das erhöht den Aufwand bei Sicherheit und Datenschutz.
+- ~~**F14**~~ entschieden: Kunde darf auch Unternehmensdaten ändern. Alte Frage: Wer pflegt die Website beim Kunden, und braucht diese Person Zugriff auf die Unternehmensdaten (Adresse, Telefon) oder ändert die nur der Entwickler?
+- **F17** keine Antwort, Umsetzung nach Empfehlung (eigene SEO-Felder im Plugin). SEO-Felder selbst im Plugin (schlank, genau passend) oder etabliertes Plugin wie Yoast oder Rank Math?
 
 **Vor Phase 7 und 9**
-- **F4** Impressumsdaten (Registergericht, HRB, USt-IdNr., ggf. Handwerkskammer) und Datenschutztext: Woher kommen sie?
-- **F12** Bei welchem Hoster soll die Seite laufen, und wird dort die alte Seite ersetzt (gleiche Domain)?
-- **F16** Soll eine Karte zur Anfahrt eingebunden werden (dann mit Zwei-Klick-Lösung) oder reicht ein Link zu Google Maps?
+- ~~**F4**~~ entschieden: Impressum und Datenschutz erstelle ich (Hinweis auf rechtliche Prüfung). Alte Frage: Impressumsdaten (Registergericht, HRB, USt-IdNr., ggf. Handwerkskammer) und Datenschutztext: Woher kommen sie?
+- **F12** (teilweise) Neue Seite ersetzt die alte unter kavotec.de, Hoster noch offen. Bei welchem Hoster soll die Seite laufen, und wird dort die alte Seite ersetzt (gleiche Domain)?
+- ~~**F16**~~ entschieden: Zwei-Klick-Karte. Alte Frage: Soll eine Karte zur Anfahrt eingebunden werden (dann mit Zwei-Klick-Lösung) oder reicht ein Link zu Google Maps?
 - Fachinhalte für Leistungen und FAQs (z. B. Ablauf, Versicherungsabwicklung, Ersatzwagen, Lackarten, Garantie): Wer liefert sie? Der Fragenkatalog folgt in Phase 1.
