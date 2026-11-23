@@ -11,7 +11,8 @@ Dieser Plan beschreibt, wie die Website als individuelles WordPress-Theme mit ei
 ### Unternehmen
 - KAVOTEC GmbH, Industriestraße 2, 55120 Mainz, Geschäftsführer David Kaczmarek
 - Telefon +49 6131 1438776
-- E-Mail: **widersprüchlich**, `dk@kavotec.de` (Kontaktdaten) und `info@kavotec.de` (SEO-Plan), siehe Frage F1
+- E-Mail: `info@kavotec.de` (öffentlich und Formular-Empfänger, entschieden am 23.11.2026)
+- Öffnungszeiten: werden nicht auf der Website angezeigt (entschieden am 23.11.2026)
 - Google-Unternehmensprofil: https://share.google/MNuaF5SWjH6MF32F0 (mindestens im Footer verlinken)
 
 ### Zielgruppen und Ziel
@@ -120,7 +121,7 @@ Ein Block-Theme mit `theme.json` ist der aktuelle WordPress-Standard und bietet 
 Die bisherigen statischen Platzhalter (`index.html`, `serve.json`) entfallen. Die Bilder wandern in die Mediathek bzw. in das Theme.
 
 ### 2.6 Folgen für `CLAUDE.md`
-Einige Regeln in `CLAUDE.md` sind für eine statische Seite geschrieben und müssen für WordPress angepasst werden (siehe F15):
+Einige Regeln in `CLAUDE.md` sind für eine statische Seite geschrieben und wurden am 23.11.2026 für WordPress angepasst (Freigabe F15):
 - Preview-Server: statt `npx serve` die Local-Instanz (`http://kavotec.local`)
 - Clean URLs: übernimmt WordPress über Permalinks, mit abschließendem Schrägstrich wie auf der alten Seite
 - Sitemap-Pflege: WordPress erzeugt `wp-sitemap.xml` automatisch; die Regel wird zu „Sitemap nach Strukturänderungen prüfen“
@@ -226,7 +227,7 @@ Empfehlung: eigenes, schlankes Formular im Plugin statt eines großen Formular-P
 - Felder (Entwurf): Name, E-Mail, Telefon, Anliegen (Auswahl der Leistungen), Nachricht, optional Bild-Upload für Schadenfotos (F13), Datenschutzhinweis
 - Sicherheit: Nonce, serverseitige Validierung und Escaping, Honeypot und Zeitprüfung gegen Spam, Rate-Limit, kein Captcha von Drittanbietern
 - Versand per `wp_mail`; für zuverlässige Zustellung SMTP über den Hoster (F12). Anfragen werden standardmäßig nicht in der Datenbank gespeichert (Datensparsamkeit).
-- Zieladresse siehe F1
+- Zieladresse: `info@kavotec.de`
 
 ### 5.5 Rechtliches
 - Impressum: Pflichtangaben einer GmbH fehlen noch (Registergericht, HRB-Nummer, USt-IdNr., ggf. Kammer/Handwerksrolle). Siehe F4.
@@ -241,7 +242,7 @@ Empfehlung: eigenes, schlankes Formular im Plugin statt eines großen Formular-P
 - **Meta-Daten:** Eigene Felder je Seite und Projekt im Plugin (SEO-Titel, Meta-Description, optional Noindex), mit Vorschau im Editor. Fallbacks verhindern leere oder doppelte Titel. Alternativ ein etabliertes SEO-Plugin (F17).
 - **Überschriften:** genau eine H1 je Seite, durch die Blöcke erzwungen (nur der Hero-Block setzt H1)
 - **Canonical:** auf jeder Seite, inklusive paginierter Projektarchive
-- **Strukturierte Daten** (JSON-LD aus den globalen Daten): `AutoBodyShop` (spezifischer Typ von LocalBusiness), `Organization`, `Service` je Leistungsseite, `BreadcrumbList`, `FAQPage` nur bei sichtbaren FAQs. Keine Öffnungszeiten, solange keine echten vorliegen (F2).
+- **Strukturierte Daten** (JSON-LD aus den globalen Daten): `AutoBodyShop` (spezifischer Typ von LocalBusiness), `Organization`, `Service` je Leistungsseite, `BreadcrumbList`, `FAQPage` nur bei sichtbaren FAQs. Keine Öffnungszeiten (Entscheidung: werden nicht angezeigt).
 - **Sitemap und robots.txt:** WordPress-Kernsitemap, Taxonomie- und Benutzer-Sitemaps nach Bedarf ausschließen; robots.txt prüfen. In der lokalen Umgebung und auf einer Staging-Instanz Indexierung aus, beim Livegang an.
 - **Weiterleitungen:** Bestehende URLs bleiben. Weitere alte URLs aus der Search Console bzw. einem Crawl der jetzigen Seite werden in Phase 1 gesammelt und per 301 umgeleitet (eigene kleine Weiterleitungstabelle im Plugin oder Server-Regeln).
 - **Interne Verlinkung:** Startseite auf alle Leistungen, Leistungen untereinander thematisch, Projekte auf ihre Leistungen, sprechende Linktexte
@@ -256,7 +257,7 @@ Jede Phase endet mit der Selbstprüfung aus `CLAUDE.md` (Sicherheit, Recht, Mark
 
 ### Phase 0: Klärung und Vorbereitung
 - Offene Fragen aus Abschnitt 9 beantworten (mindestens die mit „vor Phase 1“)
-- `CLAUDE.md` an WordPress anpassen (F15)
+- ~~`CLAUDE.md` an WordPress anpassen (F15)~~ erledigt am 23.11.2026
 - Materialien sammeln: echte Fotos, Logo, Higgsfield-Video, 3 Bewertungen, Impressumsdaten, Schriftlizenz
 - **Ergebnis:** vollständige Liste der Eingaben, angepasste `CLAUDE.md`
 
@@ -339,10 +340,10 @@ Jede Phase endet mit der Selbstprüfung aus `CLAUDE.md` (Sicherheit, Recht, Mark
 ## 9. Offene Fragen
 
 **Vor Phase 1**
-- **F1** Welche E-Mail-Adresse gilt öffentlich und als Empfänger des Formulars: `dk@kavotec.de` oder `info@kavotec.de`?
-- **F2** Gibt es Öffnungszeiten, die angezeigt und im Schema ausgezeichnet werden sollen?
+- ~~**F1** E-Mail-Adresse~~ entschieden: `info@kavotec.de`
+- ~~**F2** Öffnungszeiten~~ entschieden: keine Öffnungszeiten auf der Website
 - **F3** Soll es eine eigene Übersichtsseite `/leistungen/` geben, oder nur ein Menüpunkt „Leistungen“ mit Untermenü? Die Leistungsseiten bleiben in beiden Fällen auf ihren URLs.
-- **F15** Darf ich `CLAUDE.md` für WordPress anpassen (Preview über Local statt `npx serve`, Sitemap-Regel, Clean URLs mit Schrägstrich)?
+- ~~**F15** `CLAUDE.md` für WordPress anpassen~~ freigegeben und umgesetzt
 
 **Vor Phase 3**
 - **F8** Gibt es echte Fotos von Werkstatt, Team und Projekten, ein Logo als Vektordatei und eine Bildmarke für das Favicon?

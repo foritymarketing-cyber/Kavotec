@@ -2,17 +2,18 @@
 
 Dieses Dokument gilt für alle Arbeiten von Claude Code an diesem Projekt (Website).
 
-## Preview-Server zu Sitzungsbeginn (immer)
+Die Website wird als individuelles WordPress-Block-Theme (`theme/kavotec`) mit eigenem Funktions-Plugin (`plugin/kavotec-core`) entwickelt. Anforderungen stehen in `MASTER-PROMPT.md`, Phasen und Architektur in `PROJECT-PLAN.md`.
 
-Zu Beginn **jeder** Session ist automatisch der lokale Preview-Server zu starten, ohne dass danach gefragt werden muss. Ziel: Ich öffne die Website jederzeit in der Vorschau und klicke über die Navigationsleiste selbst zwischen den Seiten.
+## Lokale Vorschau zu Sitzungsbeginn (immer)
 
-- **Startbefehl:** `npx serve` (liefert Clean URLs standardmäßig aus). Bei anderem Setup hier den passenden Befehl eintragen.
-- Server über die Preview-Funktion starten, nicht nur Code schreiben.
-- **Clean URLs sind Pflicht:** `/kontakt` muss `/kontakt.html` ausliefern (`.html`-Fallback wie beim Hoster), ohne sichtbare Endung und ohne Endung in den Links. Unterstützt das Tool das nicht, Konfiguration oder Tool anpassen.
-- Navigation prüfen: Links und Routing funktionieren, keine kaputten Pfade.
-- Läuft der Server schon, nur den Status prüfen, keinen zweiten auf demselben Port starten.
-- Bei unklarem Startbefehl oder mehreren Konfigurationen (z. B. Monorepo) nachfragen (siehe „Nachfragen statt raten“).
-- Schlägt der Start fehl (Portkonflikt, fehlende Konfiguration in `.claude/launch.json`), das Problem kurz melden.
+Zu Beginn **jeder** Session ist automatisch die lokale WordPress-Vorschau zu öffnen, ohne dass danach gefragt werden muss. Ziel: Ich öffne die Website jederzeit in der Vorschau und klicke über die Navigationsleiste selbst zwischen den Seiten.
+
+- **Umgebung:** WordPress läuft in der App „Local“ unter `http://kavotec.local`. Theme und Plugin sind per Symlink aus diesem Repo eingebunden.
+- Läuft die Site in Local nicht, mich bitten, sie in Local zu starten (Local lässt sich nicht zuverlässig per Kommandozeile starten), danach die Vorschau über die Preview-Funktion öffnen.
+- **URLs:** Permalinks `/%postname%/`, also sprechende URLs mit abschließendem Schrägstrich wie auf der bisherigen Seite (z. B. `/kontakt/`). Links immer ohne `.html` und ohne `?p=`-Parameter.
+- Navigation prüfen: Links und Routing funktionieren, keine kaputten Pfade, keine 404.
+- Solange die Local-Site noch nicht eingerichtet ist (vor Phase 2), entfällt die Vorschau. Das kurz melden.
+- Schlägt etwas fehl (Site nicht erreichbar, Datenbankfehler, Symlink kaputt), das Problem kurz melden.
 
 ## Grundprinzip
 
@@ -27,12 +28,12 @@ Ablauf bei jeder Aufgabe:
 
 ## Sitemap-Pflege (immer)
 
-Betrifft eine Änderung die Seitenstruktur (neue Seite, gelöschte Seite, geänderte URL), wird die `sitemap.xml` im selben Arbeitsschritt angepasst, nicht erst auf Nachfrage:
+WordPress erzeugt die Sitemap automatisch (`/wp-sitemap.xml`). Betrifft eine Änderung die Seitenstruktur (neue Seite, gelöschte Seite, geänderte URL, neuer Inhaltstyp oder neue Taxonomie), wird die Sitemap im selben Arbeitsschritt geprüft, nicht erst auf Nachfrage:
 
-- Neue URLs mit korrektem `<loc>` und aktuellem `<lastmod>` ergänzen.
-- Entfernte Seiten aus der Sitemap löschen.
-- Bei geänderten URLs: alten Eintrag ersetzen und 301-Redirect prüfen (siehe SEO).
-- Am Ende kurz bestätigen, dass die Sitemap aktualisiert wurde, oder dass keine Änderung nötig war.
+- Neue indexierbare URLs erscheinen in der Sitemap, Seiten mit Noindex und unerwünschte Bereiche (z. B. Autorenarchive) nicht.
+- Entfernte Seiten sind nicht mehr enthalten.
+- Bei geänderten URLs: 301-Weiterleitung von der alten auf die neue URL einrichten und testen (siehe SEO).
+- Am Ende kurz bestätigen, dass die Sitemap geprüft wurde, oder dass keine Änderung nötig war.
 
 ## Checkliste vor jeder Änderung
 
@@ -63,7 +64,7 @@ Die Prüfung richtet sich nach der Art der Änderung:
 
 ### 4. SEO
 - Meta-Title, Meta-Description und Überschriftenstruktur (H1–H3) sinnvoll und nicht beschädigt.
-- `sitemap.xml` aktuell, falls sich URLs oder Struktur geändert haben.
+- Sitemap (`/wp-sitemap.xml`) aktuell, falls sich URLs oder Struktur geändert haben.
 - Interne Links korrekt (keine toten Links, keine falschen Weiterleitungen).
 - Bilder mit Alt-Texten, Ladezeiten nicht negativ beeinflusst.
 - Bei URL-Änderungen 301-Redirects gesetzt, damit keine Rankings verloren gehen.
