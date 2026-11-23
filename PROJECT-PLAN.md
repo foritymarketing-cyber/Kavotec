@@ -26,7 +26,7 @@ Aus Seitenstruktur und SEO-Plan zusammengeführt:
 | Seite | URL | Hauptkeyword | Status |
 |---|---|---|---|
 | Start | `/` | Fahrzeuglackiererei Mainz | neu |
-| Leistungen (Übersicht) | `/leistungen/` | keins, Verteilerseite | neu, siehe F3 |
+| Leistungen (Übersicht) | `/leistungen/` | keins, Verteilerseite | neu (entschieden am 23.11.2026) |
 | Fahrzeuglackierung | `/lackierung/` | Fahrzeuglackierung Mainz | alte URL bleibt |
 | Karosseriearbeiten | `/karosseriearbeiten-mainz/` | Karosseriewerkstatt Mainz | neu |
 | Unfallinstandsetzung | `/unfallinstandsetzung-mainz/` | Unfallinstandsetzung Mainz | neu |
@@ -342,7 +342,7 @@ Jede Phase endet mit der Selbstprüfung aus `CLAUDE.md` (Sicherheit, Recht, Mark
 **Vor Phase 1**
 - ~~**F1** E-Mail-Adresse~~ entschieden: `info@kavotec.de`
 - ~~**F2** Öffnungszeiten~~ entschieden: keine Öffnungszeiten auf der Website
-- **F3** Soll es eine eigene Übersichtsseite `/leistungen/` geben, oder nur ein Menüpunkt „Leistungen“ mit Untermenü? Die Leistungsseiten bleiben in beiden Fällen auf ihren URLs.
+- ~~**F3** Übersichtsseite `/leistungen/`~~ entschieden: eigene Übersichtsseite, Leistungsseiten bleiben auf ihren URLs
 - ~~**F15** `CLAUDE.md` für WordPress anpassen~~ freigegeben und umgesetzt
 
 **Vor Phase 3**
