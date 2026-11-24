@@ -1,4 +1,6 @@
 .DS_Store
 node_modules/
+dist/
+plugin/kavotec-core/build/
 .claude/settings.local.json
 _preview/

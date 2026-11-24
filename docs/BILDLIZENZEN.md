@@ -1,6 +1,6 @@
 # Bildlizenzen
 
-Nachweise (Screenshots der Download-Seiten vom 17.11.2026) liegen in `docs/bildlizenzen/`.
+Die Bilder liegen in `inhalte/bilder/`, die Nachweise (Screenshots der Download-Seiten vom 17.11.2026) in `docs/bildlizenzen/`.
 Dieser Ordner ist nur zur Dokumentation da und wird nicht veröffentlicht.
 
 | Datei | Quelle | Fotograf (laut Dateiname) | Lizenz | Hinweis |
