@@ -1,7 +1,19 @@
-<!-- wp:template-part {"slug":"header","tagName":"header","lock":{"move":true,"remove":true}} /-->
-<!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
-<main class="wp-block-group"><!-- wp:heading {"level":1} -->
-<h1 class="wp-block-heading">Seite nicht gefunden</h1>
-<!-- /wp:heading --></main>
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"kv-site-header","lock":{"move":true,"remove":true}} /-->
+
+<!-- wp:group {"tagName":"main","className":"kv-main kv-main--text","layout":{"type":"constrained"}} -->
+<main class="wp-block-group kv-main kv-main--text"><!-- wp:heading {"level":1,"className":"kv-page-title"} -->
+<h1 class="wp-block-heading kv-page-title">Seite nicht gefunden</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Diese Seite gibt es nicht oder nicht mehr. Über die Navigation oben finden Sie alle Leistungen, oder Sie rufen uns direkt an: <a href="tel:+4961311438776">06131 1438776</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/">Zur Startseite</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></main>
 <!-- /wp:group -->
-<!-- wp:template-part {"slug":"footer","tagName":"footer","lock":{"move":true,"remove":true}} /-->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"kv-site-footer","lock":{"move":true,"remove":true}} /-->

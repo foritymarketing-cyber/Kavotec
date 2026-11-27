@@ -3,6 +3,7 @@
 	"version": 3,
 	"settings": {
 		"appearanceTools": false,
+		"useRootPaddingAwareAlignments": true,
 		"color": {
 			"custom": false,
 			"customGradient": false,
@@ -12,10 +13,48 @@
 			"defaultDuotone": false,
 			"gradients": [],
 			"duotone": [],
+			"link": false,
 			"palette": [
-				{ "slug": "anthrazit", "name": "Anthrazit", "color": "#1f2124" },
-				{ "slug": "hell", "name": "Hell", "color": "#f4f4f2" },
-				{ "slug": "akzent", "name": "Akzent", "color": "#F2B705" }
+				{
+					"slug": "anthrazit",
+					"name": "Anthrazit",
+					"color": "#1b1d20"
+				},
+				{
+					"slug": "graphit",
+					"name": "Graphit",
+					"color": "#25282c"
+				},
+				{
+					"slug": "stahl",
+					"name": "Stahl",
+					"color": "#3a3e44"
+				},
+				{
+					"slug": "grau",
+					"name": "Grau",
+					"color": "#a3a7ad"
+				},
+				{
+					"slug": "hell",
+					"name": "Hell",
+					"color": "#f1f0ec"
+				},
+				{
+					"slug": "akzent",
+					"name": "Akzent Gelb",
+					"color": "#F2B705"
+				},
+				{
+					"slug": "tiefblau",
+					"name": "Tiefblau",
+					"color": "#16304f"
+				},
+				{
+					"slug": "eisblau",
+					"name": "Eisblau",
+					"color": "#6ab4d3"
+				}
 			]
 		},
 		"typography": {
@@ -28,7 +67,114 @@
 			"lineHeight": false,
 			"textDecoration": false,
 			"textTransform": false,
-			"writingMode": false
+			"writingMode": false,
+			"fluid": true,
+			"fontFamilies": [
+				{
+					"slug": "display",
+					"name": "Saira (Überschriften)",
+					"fontFamily": "Saira, \"Arial Narrow\", sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Saira",
+							"fontWeight": "100 900",
+							"fontStretch": "50% 125%",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/saira-variable-latin.woff2"
+							]
+						}
+					]
+				},
+				{
+					"slug": "text",
+					"name": "Barlow (Fließtext)",
+					"fontFamily": "Barlow, \"Helvetica Neue\", sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Barlow",
+							"fontWeight": "400",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/barlow-400-latin.woff2"
+							]
+						},
+						{
+							"fontFamily": "Barlow",
+							"fontWeight": "500",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/barlow-500-latin.woff2"
+							]
+						},
+						{
+							"fontFamily": "Barlow",
+							"fontWeight": "600",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/barlow-600-latin.woff2"
+							]
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{
+					"slug": "klein",
+					"name": "Klein",
+					"size": "0.875rem",
+					"fluid": false
+				},
+				{
+					"slug": "normal",
+					"name": "Normal",
+					"size": "1.125rem",
+					"fluid": {
+						"min": "1.0625rem",
+						"max": "1.1875rem"
+					}
+				},
+				{
+					"slug": "gross",
+					"name": "Groß",
+					"size": "1.375rem",
+					"fluid": {
+						"min": "1.1875rem",
+						"max": "1.5rem"
+					}
+				},
+				{
+					"slug": "titel-s",
+					"name": "Titel S",
+					"size": "1.75rem",
+					"fluid": {
+						"min": "1.375rem",
+						"max": "1.875rem"
+					}
+				},
+				{
+					"slug": "titel-m",
+					"name": "Titel M",
+					"size": "2.75rem",
+					"fluid": {
+						"min": "1.875rem",
+						"max": "3rem"
+					}
+				},
+				{
+					"slug": "titel-l",
+					"name": "Titel L",
+					"size": "4.5rem",
+					"fluid": {
+						"min": "2.5rem",
+						"max": "5.25rem"
+					}
+				}
+			]
 		},
 		"spacing": {
 			"customSpacingSize": false,
@@ -36,18 +182,189 @@
 			"margin": false,
 			"padding": false,
 			"blockGap": false,
-			"units": [ "px", "rem", "%", "vw" ]
+			"units": [
+				"px",
+				"rem",
+				"%",
+				"vw"
+			],
+			"spacingSizes": [
+				{
+					"slug": "20",
+					"name": "XS",
+					"size": "0.5rem"
+				},
+				{
+					"slug": "30",
+					"name": "S",
+					"size": "1rem"
+				},
+				{
+					"slug": "40",
+					"name": "M",
+					"size": "clamp(1.5rem, 3vw, 2rem)"
+				},
+				{
+					"slug": "50",
+					"name": "L",
+					"size": "clamp(2rem, 5vw, 3.5rem)"
+				},
+				{
+					"slug": "60",
+					"name": "XL",
+					"size": "clamp(3.5rem, 8vw, 6rem)"
+				},
+				{
+					"slug": "70",
+					"name": "XXL",
+					"size": "clamp(5rem, 12vw, 9rem)"
+				}
+			]
 		},
-		"border": { "color": false, "radius": false, "style": false, "width": false },
-		"shadow": { "defaultPresets": false },
-		"layout": { "contentSize": "760px", "wideSize": "1320px" }
+		"border": {
+			"color": false,
+			"radius": false,
+			"style": false,
+			"width": false
+		},
+		"shadow": {
+			"defaultPresets": false,
+			"presets": []
+		},
+		"layout": {
+			"contentSize": "720px",
+			"wideSize": "1320px"
+		},
+		"blocks": {
+			"core/button": {
+				"border": {
+					"radius": false
+				}
+			},
+			"core/image": {
+				"lightbox": {
+					"allowEditing": false
+				}
+			}
+		}
 	},
 	"styles": {
-		"color": { "background": "var(--wp--preset--color--anthrazit)", "text": "var(--wp--preset--color--hell)" }
+		"color": {
+			"background": "var(--wp--preset--color--anthrazit)",
+			"text": "var(--wp--preset--color--hell)"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--text)",
+			"fontSize": "var(--wp--preset--font-size--normal)",
+			"lineHeight": "1.6"
+		},
+		"spacing": {
+			"padding": {
+				"left": "clamp(1rem, 4vw, 2.5rem)",
+				"right": "clamp(1rem, 4vw, 2.5rem)"
+			},
+			"blockGap": "1.25rem"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--display)",
+					"fontWeight": "800",
+					"lineHeight": "1.05",
+					"textTransform": "uppercase"
+				},
+				"color": {
+					"text": "var(--wp--preset--color--hell)"
+				}
+			},
+			"h1": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--titel-l)"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--titel-m)"
+				}
+			},
+			"h3": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--titel-s)",
+					"fontWeight": "700",
+					"lineHeight": "1.15"
+				}
+			},
+			"h4": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--gross)",
+					"fontWeight": "700",
+					"lineHeight": "1.2"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var(--wp--preset--color--hell)"
+				},
+				"typography": {
+					"textDecoration": "underline"
+				},
+				":hover": {
+					"color": {
+						"text": "var(--wp--preset--color--akzent)"
+					}
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--akzent)",
+					"text": "var(--wp--preset--color--anthrazit)"
+				},
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--display)",
+					"fontWeight": "700",
+					"fontSize": "1rem",
+					"textTransform": "uppercase",
+					"letterSpacing": "0.04em"
+				},
+				"border": {
+					"radius": "0"
+				},
+				"spacing": {
+					"padding": {
+						"top": "0.95rem",
+						"bottom": "0.95rem",
+						"left": "1.6rem",
+						"right": "1.6rem"
+					}
+				},
+				":hover": {
+					"color": {
+						"background": "var(--wp--preset--color--hell)",
+						"text": "var(--wp--preset--color--anthrazit)"
+					}
+				}
+			}
+		}
 	},
 	"templateParts": [
-		{ "name": "header", "title": "Header", "area": "header" },
-		{ "name": "footer", "title": "Footer", "area": "footer" }
+		{
+			"name": "header",
+			"title": "Header",
+			"area": "header"
+		},
+		{
+			"name": "footer",
+			"title": "Footer",
+			"area": "footer"
+		}
 	],
-	"customTemplates": []
+	"customTemplates": [
+		{
+			"name": "page-landing",
+			"title": "Seite mit eigenem Kopfbereich",
+			"postTypes": [
+				"page"
+			]
+		}
+	]
 }
