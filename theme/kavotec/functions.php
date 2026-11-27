@@ -34,7 +34,7 @@ add_action(
 	static function () {
 		printf(
 			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
-			esc_url( get_theme_file_uri( 'assets/fonts/saira-variable-latin.woff2' ) )
+			esc_url( get_theme_file_uri( 'assets/fonts/inter-variable-latin.woff2' ) )
 		);
 	},
 	1

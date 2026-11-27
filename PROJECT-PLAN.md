@@ -203,7 +203,7 @@ Gestaltung, Abstände und Animationen dieser Blöcke stehen im Code, nicht in Bl
 - Flächen: Anthrazit-Stufen (z. B. sehr dunkel für Hintergrund, etwas heller für abgesetzte Bereiche), Weiß bzw. helles Grau für Text
 - Akzent: `#F2B705` für CTAs, Hervorhebungen, Linien. Text auf Gelb immer dunkel (Kontrast)
 - Martini-Farben: Die Kombination aus Hell-, Dunkelblau und Rot als Streifen ist die geschützte Kennzeichnung von Martini Racing. Empfehlung: höchstens einzelne, deutlich abgewandelte Farbtöne als Nebenakzent, keine Streifen-Kombination. Siehe F10.
-- Typografie: Eurostile für Überschriften, Navigation und Beschriftungen; für Fließtext eine gut lesbare zweite Schrift (Eurostile ist für lange Texte wenig geeignet). Beide Schriften lokal eingebunden, nicht von Google oder Adobe nachgeladen (DSGVO).
+- Typografie: **Inter** für Überschriften und Fließtext (Entscheidung vom 27.11.2026, ersetzt Eurostile bzw. Saira/Barlow), variabel, lokal eingebunden, nicht von Google oder Adobe nachgeladen (DSGVO).
 - Feste Größen- und Abstandsskala, begrenzte Zeilenlänge, klare H1 bis H3
 
 **Eurostile ist kommerziell lizenziert** (Linotype/Monotype bzw. Adobe Fonts). Für die Website wird eine Webfont-Lizenz benötigt. Adobe Fonts würde Schriften von Adobe-Servern laden, was datenschutzrechtlich ungünstig ist. Siehe F11.

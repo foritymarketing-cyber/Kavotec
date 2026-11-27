@@ -72,54 +72,24 @@
 			"fontFamilies": [
 				{
 					"slug": "display",
-					"name": "Saira (Überschriften)",
-					"fontFamily": "Saira, \"Arial Narrow\", sans-serif",
+					"name": "Inter (Überschriften)",
+					"fontFamily": "Inter, \"Helvetica Neue\", Arial, sans-serif",
 					"fontFace": [
 						{
-							"fontFamily": "Saira",
+							"fontFamily": "Inter",
 							"fontWeight": "100 900",
-							"fontStretch": "50% 125%",
 							"fontStyle": "normal",
 							"fontDisplay": "swap",
 							"src": [
-								"file:./assets/fonts/saira-variable-latin.woff2"
+								"file:./assets/fonts/inter-variable-latin.woff2"
 							]
 						}
 					]
 				},
 				{
 					"slug": "text",
-					"name": "Barlow (Fließtext)",
-					"fontFamily": "Barlow, \"Helvetica Neue\", sans-serif",
-					"fontFace": [
-						{
-							"fontFamily": "Barlow",
-							"fontWeight": "400",
-							"fontStyle": "normal",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/barlow-400-latin.woff2"
-							]
-						},
-						{
-							"fontFamily": "Barlow",
-							"fontWeight": "500",
-							"fontStyle": "normal",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/barlow-500-latin.woff2"
-							]
-						},
-						{
-							"fontFamily": "Barlow",
-							"fontWeight": "600",
-							"fontStyle": "normal",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/barlow-600-latin.woff2"
-							]
-						}
-					]
+					"name": "Inter (Fließtext)",
+					"fontFamily": "Inter, \"Helvetica Neue\", Arial, sans-serif"
 				}
 			],
 			"fontSizes": [
@@ -271,7 +241,8 @@
 					"fontFamily": "var(--wp--preset--font-family--display)",
 					"fontWeight": "800",
 					"lineHeight": "1.05",
-					"textTransform": "uppercase"
+					"textTransform": "uppercase",
+					"letterSpacing": "-0.01em"
 				},
 				"color": {
 					"text": "var(--wp--preset--color--hell)"
