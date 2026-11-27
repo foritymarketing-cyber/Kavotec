@@ -241,8 +241,7 @@
 					"fontFamily": "var(--wp--preset--font-family--display)",
 					"fontWeight": "800",
 					"lineHeight": "1.05",
-					"textTransform": "uppercase",
-					"letterSpacing": "-0.01em"
+					"letterSpacing": "-0.02em"
 				},
 				"color": {
 					"text": "var(--wp--preset--color--hell)"
