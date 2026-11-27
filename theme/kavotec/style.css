@@ -27,6 +27,7 @@ Tags: block-patterns, full-site-editing
 	--kv-breit: 1320px;
 	--kv-header-h: 76px;
 }
+*, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: calc(var(--kv-header-h) + 1rem); }
 body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 h1, h2, h3, h4 { font-stretch: 118%; letter-spacing: 0.005em; text-wrap: balance; hyphens: auto; overflow-wrap: break-word; }
@@ -159,6 +160,8 @@ img { height: auto; max-width: 100%; display: block; }
 @media (max-width: 781px) {
 	.kv-leistungen a { grid-template-columns: 2.5rem 1fr auto; gap: 0.25rem 1rem; padding: 1.25rem 0; }
 	.kv-leistungen span { grid-column: 2; }
+	.kv-leistungen strong { font-size: 1.2rem; font-stretch: 105%; hyphens: auto; overflow-wrap: anywhere; }
+	.kv-leistungen a > * { min-width: 0; }
 	.kv-leistungen a::after { grid-row: 1; grid-column: 3; }
 }
 
@@ -265,3 +268,16 @@ img { height: auto; max-width: 100%; display: block; }
 @media (max-width: 560px) { .kv-footer__grid { grid-template-columns: 1fr; } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Mobilmenü geöffnet: linksbündig über die volle Breite */
+.kv-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content,
+.kv-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container,
+.kv-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item,
+.kv-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container {
+	align-items: flex-start !important;
+	justify-content: flex-start !important;
+	text-align: left;
+	width: 100%;
+}
+.kv-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container { padding: 0.5rem 0 0 1rem !important; gap: 0.6rem; }
+.kv-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container a { padding: 0.2rem 0 !important; }
