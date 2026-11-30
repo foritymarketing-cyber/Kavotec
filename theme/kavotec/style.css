@@ -289,3 +289,18 @@ img { height: auto; max-width: 100%; display: block; }
 	.kv-header__phone-label { display: none; }
 	.kv-logo__word { font-size: 1.1rem; }
 }
+
+/* Projekte */
+.kv-projekte__kopf h1 { margin: 0 0 1rem; }
+.kv-projekte__intro { color: var(--kv-leise); font-size: var(--wp--preset--font-size--gross); }
+.kv-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+.kv-filter a { border: 1px solid var(--kv-linie); padding: 0.6rem 1.1rem; text-decoration: none; font-weight: 600; }
+.kv-filter a:hover, .kv-filter a[aria-current="page"] { background: var(--kv-gelb); border-color: var(--kv-gelb); color: var(--kv-dunkel); }
+.kv-projektliste { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 2.5rem 1.5rem; list-style: none; padding: 0; }
+.kv-projektkarte h2 { font-size: var(--wp--preset--font-size--titel-s); margin: 0.25rem 0 0.5rem; }
+.kv-projektkarte h2 a { text-decoration: none; }
+.kv-projektkarte .wp-block-post-terms { margin: 1rem 0 0; }
+.kv-projektkarte .wp-block-post-terms a { color: var(--kv-gelb); text-decoration: none; }
+.kv-projekt__fahrzeug { color: var(--kv-leise); }
+.kv-projekt .wp-block-post-terms a { color: var(--kv-gelb); text-decoration: none; }
+.wp-block-query-pagination { margin-top: var(--wp--preset--spacing--50); gap: 1rem; }

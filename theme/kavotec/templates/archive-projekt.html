@@ -1,0 +1,40 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"kv-site-header","lock":{"move":true,"remove":true}} /-->
+
+<!-- wp:group {"tagName":"main","className":"kv-main kv-projekte","layout":{"type":"default"}} -->
+<main class="wp-block-group kv-main kv-projekte"><!-- wp:group {"className":"kv-section kv-projekte__kopf","layout":{"type":"default"}} -->
+<div class="wp-block-group kv-section kv-projekte__kopf"><!-- wp:html -->
+<p class="kv-eyebrow">Aus unserer Werkstatt</p>
+<h1>Unsere Projekte</h1>
+<p class="kv-projekte__intro">Echte Projekte vom Ausgangszustand bis zum Ergebnis.</p>
+[kavotec_filter]
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:query {"queryId":1,"query":{"inherit":true},"className":"kv-section"} -->
+<div class="wp-block-query kv-section"><!-- wp:post-template {"className":"kv-projektliste","layout":{"type":"default"}} -->
+<!-- wp:group {"tagName":"article","className":"kv-projektkarte","layout":{"type":"default"}} -->
+<article class="wp-block-group kv-projektkarte"><!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/3","sizeSlug":"large"} /-->
+
+<!-- wp:post-terms {"term":"fahrzeugbereich","className":"kv-eyebrow"} /-->
+
+<!-- wp:post-title {"level":2,"isLink":true} /-->
+
+<!-- wp:post-excerpt {"moreText":"","excerptLength":24} /--></article>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"left"}} -->
+<!-- wp:query-pagination-previous {"label":"Neuere Projekte"} /-->
+<!-- wp:query-pagination-numbers /-->
+<!-- wp:query-pagination-next {"label":"Ältere Projekte"} /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph {"className":"kv-platzhalter"} -->
+<p class="kv-platzhalter">Hier erscheinen bald die ersten Projekte aus unserer Werkstatt.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"kv-site-footer","lock":{"move":true,"remove":true}} /-->
