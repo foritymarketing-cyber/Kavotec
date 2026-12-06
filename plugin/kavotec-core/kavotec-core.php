@@ -26,14 +26,15 @@ define( 'KAVOTEC_CORE_URL', plugin_dir_url( __FILE__ ) );
  * includes/protection.php   Rollen, Sperren, Härtung
  * includes/projects.php     Inhaltstyp Projekt und Fahrzeugbereiche
  * includes/seo.php          SEO-Felder, Canonical, JSON-LD, Sitemap, Weiterleitungen
+ * scroll-video/             Geschützte Scroll-Video-Komponente der Startseite
  * Später:
  * includes/blocks.php       Registrierung der Blöcke aus /build (Phase 6)
  * includes/contact-form.php Kontaktformular (Phase 6)
- * scroll-video/             Geschützte Scroll-Video-Komponente (Phase 4)
  */
 foreach ( array( 'company', 'protection', 'projects', 'seo' ) as $kavotec_core_module ) {
 	require_once KAVOTEC_CORE_DIR . 'includes/' . $kavotec_core_module . '.php';
 }
+require_once KAVOTEC_CORE_DIR . 'scroll-video/scroll-video.php';
 
 const KAVOTEC_CORE_SCHEMA = 2;
 

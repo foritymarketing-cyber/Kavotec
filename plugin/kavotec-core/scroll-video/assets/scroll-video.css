@@ -1,0 +1,49 @@
+/* Kavotec Scroll-Video. Statischer Zustand (ohne JavaScript, reduzierte Bewegung): Bild, Überschrift, Leistungsliste untereinander.
+   Aktiver Zustand (.kv-sv--aktiv): hohe Scrollstrecke, fixierte Bühne, Texte über dem Bild. */
+
+.kv-sv { position: relative; background: #000; color: var(--kv-text); }
+.kv-sv__buehne { position: relative; display: flex; flex-direction: column; }
+.kv-sv__poster img { display: block; width: 100%; height: auto; max-height: 72svh; object-fit: cover; }
+.kv-sv__canvas, .kv-sv__fortschritt { display: none; }
+.kv-sv__intro { width: 100%; max-width: var(--kv-breit); margin-inline: auto; padding: var(--wp--preset--spacing--50) var(--kv-rand) 0; }
+.kv-sv__intro h1 { max-width: 14ch; margin: 0; }
+.kv-sv__introtext { font-size: var(--wp--preset--font-size--gross); max-width: 46ch; margin: 1.25rem 0 0; }
+.kv-sv__phasen { list-style: none; width: 100%; max-width: var(--kv-breit); margin: 0 auto; padding: var(--wp--preset--spacing--50) var(--kv-rand) var(--wp--preset--spacing--60); display: grid; gap: 1.5rem; }
+.kv-sv__zaehler { font-size: var(--wp--preset--font-size--klein); color: var(--kv-gelb); letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+.kv-sv__titel { font-weight: 700; font-size: var(--wp--preset--font-size--gross); margin: 0.25rem 0 0; }
+.kv-sv__text { margin: 0.4rem 0 0; color: var(--kv-leise); max-width: 40ch; }
+.kv-sv__links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.9rem 0 0; }
+.kv-sv__links a { display: inline-block; padding: 0.55rem 1rem; background: var(--kv-gelb); color: var(--kv-dunkel); font-weight: 600; text-decoration: none; }
+.kv-sv__links a::after { content: " \2192"; }
+.kv-sv__links a:hover, .kv-sv__links a:focus-visible { background: var(--kv-text); color: var(--kv-dunkel); }
+
+/* Aktiv */
+.kv-sv--aktiv { height: var(--kv-sv-hoehe, 600svh); }
+.kv-sv--aktiv .kv-sv__buehne { position: sticky; top: var(--kv-header-h); height: calc(100svh - var(--kv-header-h)); min-height: 420px; overflow: hidden; display: block; }
+.kv-sv--aktiv .kv-sv__poster img { position: absolute; inset: 0; height: 100%; max-height: none; object-fit: cover; }
+@media (min-width: 768px) {
+	/* Desktop: Video kleiner und mittig, damit die Auflösung des Clips nicht auffällt. Breite wie maxBreite in config.php. */
+	.kv-sv--aktiv .kv-sv__poster img { object-fit: contain; width: min(100%, var(--kv-sv-max, 960px)); margin-inline: auto; left: 0; right: 0; }
+}
+.kv-sv--aktiv .kv-sv__canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.3s; }
+.kv-sv--bereit .kv-sv__canvas { opacity: 1; }
+.kv-sv--aktiv .kv-sv__buehne::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.78) 100%); pointer-events: none; }
+
+.kv-sv--aktiv .kv-sv__intro { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding-bottom: var(--wp--preset--spacing--60); transition: opacity 0.4s, transform 0.4s; }
+.kv-sv--aktiv .kv-sv__intro.is-weg { opacity: 0; transform: translateY(-1rem); pointer-events: none; }
+
+.kv-sv--aktiv .kv-sv__phasen { position: absolute; z-index: 2; inset: 0; padding: 0; max-width: none; display: block; pointer-events: none; }
+.kv-sv--aktiv .kv-sv__phase { position: absolute; right: var(--kv-rand); bottom: var(--wp--preset--spacing--60); width: min(26rem, calc(100% - 2 * var(--kv-rand))); padding: 1.25rem 1.4rem; background: rgba(0, 0, 0, 0.82); border: 1px solid var(--kv-linie); opacity: 0; transform: translateY(1rem); transition: opacity 0.35s, transform 0.35s; }
+.kv-sv--aktiv .kv-sv__phase.is-aktiv, .kv-sv--aktiv .kv-sv__phase:focus-within { opacity: 1; transform: none; pointer-events: auto; }
+
+.kv-sv--aktiv .kv-sv__fortschritt { display: block; position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,0.12); }
+.kv-sv__fortschritt i { display: block; height: 100%; background: var(--kv-gelb); transform: scaleX(0); transform-origin: left; }
+
+@media (max-width: 767px) {
+	.kv-sv--aktiv .kv-sv__phase { left: var(--kv-rand); right: var(--kv-rand); width: auto; bottom: 1.5rem; padding: 1rem 1.1rem; }
+	.kv-sv__text { font-size: var(--wp--preset--font-size--klein); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.kv-sv__intro, .kv-sv__phase, .kv-sv__canvas { transition: none !important; }
+}

@@ -1,0 +1,134 @@
+<?php
+/**
+ * Scroll-Video der Startseite.
+ *
+ * Gesperrter Server-Block ohne Attribute. Er steht nur im Template front-page.html,
+ * erscheint nicht im Inserter und ist für die Redaktion nicht verfügbar.
+ * Inhalt, Frames und Zeitachse kommen ausschließlich aus config.php.
+ *
+ * @package KavotecCore
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Konfiguration laden (einmal pro Anfrage).
+ *
+ * @return array<string,mixed>
+ */
+function kavotec_scroll_video_config(): array {
+	static $config = null;
+	if ( null === $config ) {
+		$config = require KAVOTEC_CORE_DIR . 'scroll-video/config.php';
+	}
+	return $config;
+}
+
+add_action(
+	'init',
+	static function () {
+		$base = KAVOTEC_CORE_URL . 'scroll-video/assets/';
+		$dir  = KAVOTEC_CORE_DIR . 'scroll-video/assets/';
+		wp_register_style( 'kavotec-scroll-video', $base . 'scroll-video.css', array(), (string) filemtime( $dir . 'scroll-video.css' ) );
+		wp_register_script(
+			'kavotec-scroll-video',
+			$base . 'scroll-video.js',
+			array(),
+			(string) filemtime( $dir . 'scroll-video.js' ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+
+		register_block_type(
+			'kavotec/scroll-video',
+			array(
+				'api_version'     => 3,
+				'title'           => 'Scroll-Video (geschützt)',
+				'category'        => 'theme',
+				'attributes'      => array(),
+				'supports'        => array(
+					'inserter'      => false,
+					'html'          => false,
+					'reusable'      => false,
+					'lock'          => false,
+					'kavotecLocked' => true,
+				),
+				'render_callback' => 'kavotec_scroll_video_render',
+			)
+		);
+	}
+);
+
+/**
+ * HTML der Sektion. Ohne JavaScript oder bei reduzierter Bewegung bleibt ein statisches
+ * Bild des fertigen Autos mit Überschrift und allen Leistungslinks stehen.
+ *
+ * @return string
+ */
+function kavotec_scroll_video_render(): string {
+	$c      = kavotec_scroll_video_config();
+	$frames = KAVOTEC_CORE_URL . 'scroll-video/' . ( $c['ordner'] ?? 'frames' ) . '/';
+
+	wp_enqueue_style( 'kavotec-scroll-video' );
+	wp_enqueue_script( 'kavotec-scroll-video' );
+
+	$js_config = array(
+		'frames'   => (int) $c['frames'],
+		'fps'      => (int) $c['fps'],
+		'hoehe'    => (int) $c['hoehe'],
+		'maxBreite' => (int) ( $c['max_breite'] ?? 960 ),
+		'stops'    => $c['stops'],
+		'introBis' => (float) $c['intro_bis'],
+		'phasen'   => array_map(
+			static fn( $p ) => array( (float) $p['von'], (float) $p['bis'] ),
+			$c['phasen']
+		),
+		'sets'     => array(
+			'desktop' => array(
+				'url'    => $frames . 'desktop/',
+				'breite' => (int) $c['sets']['desktop']['breite'],
+			),
+			'mobil'   => array(
+				'url'    => $frames . 'mobil/',
+				'breite' => (int) $c['sets']['mobil']['breite'],
+			),
+		),
+		'version'  => (string) $c['version'],
+	);
+
+	$anzahl = count( $c['phasen'] );
+	ob_start();
+	?>
+<section class="kv-sv" aria-labelledby="kv-start-titel" data-kv-sv="<?php echo esc_attr( wp_json_encode( $js_config ) ); ?>">
+	<div class="kv-sv__buehne">
+		<picture class="kv-sv__poster">
+			<img src="<?php echo esc_url( $frames . 'poster-ende.webp?v=' . rawurlencode( $c['version'] ) ); ?>" data-start="<?php echo esc_url( $frames . 'poster-start.webp?v=' . rawurlencode( $c['version'] ) ); ?>" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
+		</picture>
+		<canvas class="kv-sv__canvas" aria-hidden="true"></canvas>
+		<div class="kv-sv__intro">
+			<p class="kv-eyebrow"><?php echo esc_html( $c['eyebrow'] ); ?></p>
+			<h1 id="kv-start-titel"><?php echo esc_html( $c['titel'] ); ?></h1>
+			<p class="kv-sv__introtext"><?php echo esc_html( $c['intro'] ); ?></p>
+		</div>
+		<ol class="kv-sv__phasen">
+			<?php foreach ( $c['phasen'] as $i => $phase ) : ?>
+			<li class="kv-sv__phase" data-phase="<?php echo (int) $i; ?>">
+				<span class="kv-sv__zaehler"><?php echo esc_html( sprintf( '%02d / %02d', $i + 1, $anzahl ) ); ?></span>
+				<p class="kv-sv__titel"><?php echo esc_html( $phase['titel'] ); ?></p>
+				<p class="kv-sv__text"><?php echo esc_html( $phase['text'] ); ?></p>
+				<p class="kv-sv__links">
+					<?php foreach ( $phase['links'] as $link ) : ?>
+					<a href="<?php echo esc_url( home_url( $link[1] ) ); ?>"><?php echo esc_html( $link[0] ); ?></a>
+					<?php endforeach; ?>
+				</p>
+			</li>
+			<?php endforeach; ?>
+		</ol>
+		<div class="kv-sv__fortschritt" aria-hidden="true"><i></i></div>
+	</div>
+</section>
+	<?php
+	return (string) ob_get_clean();
+}

@@ -4,3 +4,8 @@ dist/
 plugin/kavotec-core/build/
 .claude/settings.local.json
 _preview/
+
+# Große Quelldateien und ungenutzte Frames (nur lokal)
+inhalte/Videos/
+plugin/kavotec-core/scroll-video/frames/
+plugin/kavotec-core/scroll-video/config-alt-22s.php.txt
