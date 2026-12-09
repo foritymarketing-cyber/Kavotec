@@ -13,7 +13,7 @@
 defined( 'ABSPATH' ) || exit;
 
 return array(
-	'version'     => '6', // Bei neuen Frames erhöhen (Cache).
+	'version' => '7', // Bei neuen Frames erhöhen (Cache).
 	'ordner'      => 'frames-voller-clip', // Unterordner mit den Bildern. Altes 22-s-Video: 'frames' (Konfiguration in config-alt-22s.php.txt).
 	'frames'      => 494, // Anzahl Bilder pro Set, siehe tools/build-scroll-frames.sh.
 	'fps'         => 10,
@@ -51,7 +51,7 @@ return array(
 		array( 'bild' => 'k2', 't' => 6.20, 'skala' => 0.97, 'dx' => -0.0125, 'dy' => -0.0111 ), // Teile ab
 		array( 'bild' => 'k3', 't' => 12.10, 'skala' => 0.98, 'dx' => -0.0125, 'dy' => -0.0222 ), // Karosserie glatt
 		array( 'bild' => 'k4', 't' => 20.30, 'skala' => 0.97, 'dx' => -0.0125, 'dy' => -0.0111 ), // Teile wieder dran
-		array( 'bild' => 'k5', 't' => 26.60, 'skala' => 0.97, 'dx' => -0.0125, 'dy' => -0.0111 ), // Stoßstange repariert
+		array( 'bild' => 'k5', 't' => 26.60, 'skala' => 0.98, 'dx' => -0.0080, 'dy' => -0.0170 ), // Stoßstange repariert
 		array( 'bild' => 'k6', 't' => 34.30, 'skala' => 0.97, 'dx' => -0.0063, 'dy' => -0.0111 ), // Neue Scheibe
 		array( 'bild' => 'k7', 't' => 43.10, 'skala' => 0.96, 'dx' => -0.0125, 'dy' => -0.0222 ), // Alles repariert, grundiert
 	),
