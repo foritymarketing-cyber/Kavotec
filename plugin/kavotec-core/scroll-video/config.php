@@ -13,40 +13,56 @@
 defined( 'ABSPATH' ) || exit;
 
 return array(
-	'version'     => '3', // Bei neuen Frames erhöhen (Cache).
+	'version'     => '6', // Bei neuen Frames erhöhen (Cache).
 	'ordner'      => 'frames-voller-clip', // Unterordner mit den Bildern. Altes 22-s-Video: 'frames' (Konfiguration in config-alt-22s.php.txt).
 	'frames'      => 494, // Anzahl Bilder pro Set, siehe tools/build-scroll-frames.sh.
 	'fps'         => 10,
-	'hoehe'       => 900, // Scrollstrecke in Prozent der Fensterhöhe.
+	'hoehe'       => 1100, // Scrollstrecke in Prozent der Fensterhöhe.
 	'max_breite'  => 960, // Größte Videobreite auf dem Desktop in CSS-Pixeln.
 	'sets'        => array(
 		'desktop' => array( 'breite' => 1280, 'hoehe' => 720 ),
 		'mobil'   => array( 'breite' => 720, 'hoehe' => 405 ),
 	),
-	'stops'       => array(
-		array( 0.00, 0.0 ),
-		array( 0.04, 0.0 ),   // Start: Überschrift steht, Auto kaputt.
-		array( 0.16, 11.5 ),  // Teile ab, Karosserie ausgebeult und grundiert.
-		array( 0.20, 12.0 ),
-		array( 0.30, 19.5 ),  // Alle Teile wieder dran, noch beschädigt.
-		array( 0.34, 22.0 ),
-		array( 0.42, 26.5 ),  // Stoßstange repariert.
-		array( 0.46, 26.8 ),
-		array( 0.54, 33.0 ),  // Neue Scheibe sitzt.
-		array( 0.58, 33.5 ),
-		array( 0.72, 44.0 ),  // Restliche Teile repariert und grundiert.
-		array( 0.76, 44.3 ),
-		array( 0.92, 49.3 ),  // Komplett gelb lackiert.
-		array( 1.00, 49.3 ),
+	'stops'       => array( // Haltepunkte: Videozeit steht still, dort liegt das scharfe Standbild. Dazwischen läuft das Video.
+		array( 0.000, 0.10 ),
+		array( 0.050, 0.10 ),
+		array( 0.131, 6.20 ),
+		array( 0.181, 6.20 ),
+		array( 0.250, 12.10 ),
+		array( 0.300, 12.10 ),
+		array( 0.400, 20.30 ),
+		array( 0.450, 20.30 ),
+		array( 0.506, 26.60 ),
+		array( 0.556, 26.60 ),
+		array( 0.681, 34.30 ),
+		array( 0.731, 34.30 ),
+		array( 0.844, 43.10 ),
+		array( 0.894, 43.10 ),
+		array( 0.970, 49.30 ),  // Schluss aus dem Video: Lackierung und Drehung.
+		array( 1.000, 49.30 ),
+	),
+	// Scharfe 2K-Standbilder (standbilder/desktop|mobil/kN.webp). Mit 't': sichtbar, solange das Video höchstens
+	// 'blende_s' Sekunden von dieser Videozeit entfernt ist (das Video bremst dort weich ab, siehe JavaScript).
+	// Mit von/bis/ein: Überblendung über den Scroll-Fortschritt. skala/dx/dy gleichen Lageabweichungen zum Videobild aus.
+	'rast'        => array( 0, 0.156, 0.275, 0.425, 0.531, 0.706, 0.869, 1 ), // Einrastpunkte (Scroll-Fortschritt), Mitte der Haltepunkte.
+	'blende_s'    => 0.35,
+	'standbilder' => array(
+		array( 'bild' => 'k1', 't' => 0.10, 'skala' => 0.97, 'dx' => -0.0063, 'dy' => -0.0111 ), // Kaputt
+		array( 'bild' => 'k2', 't' => 6.20, 'skala' => 0.97, 'dx' => -0.0125, 'dy' => -0.0111 ), // Teile ab
+		array( 'bild' => 'k3', 't' => 12.10, 'skala' => 0.98, 'dx' => -0.0125, 'dy' => -0.0222 ), // Karosserie glatt
+		array( 'bild' => 'k4', 't' => 20.30, 'skala' => 0.97, 'dx' => -0.0125, 'dy' => -0.0111 ), // Teile wieder dran
+		array( 'bild' => 'k5', 't' => 26.60, 'skala' => 0.97, 'dx' => -0.0125, 'dy' => -0.0111 ), // Stoßstange repariert
+		array( 'bild' => 'k6', 't' => 34.30, 'skala' => 0.97, 'dx' => -0.0063, 'dy' => -0.0111 ), // Neue Scheibe
+		array( 'bild' => 'k7', 't' => 43.10, 'skala' => 0.96, 'dx' => -0.0125, 'dy' => -0.0222 ), // Alles repariert, grundiert
 	),
 	'eyebrow'     => 'Kavotec GmbH · Mainz',
 	'titel'       => 'Fahrzeuglackiererei in Mainz',
 	'intro'       => 'Lackierung, Unfallinstandsetzung, Karosseriearbeiten und Restaurierung aus einer Hand. Für Alltagsfahrzeuge, Sportwagen und Oldtimer.',
-	'intro_bis'   => 0.05,
+	'intro_bis'   => 0.06,
 	'phasen'      => array(
 		array(
-			'von'   => 0.14,
-			'bis'   => 0.22,
+			'von'   => 0.24,
+			'bis'   => 0.31,
 			'titel' => 'Karosseriearbeiten',
 			'text'  => 'Dellen raus, Form zurück: Wir bringen die Karosserie wieder in ihren ursprünglichen Zustand.',
 			'links' => array(
@@ -54,8 +70,8 @@ return array(
 			),
 		),
 		array(
-			'von'   => 0.40,
-			'bis'   => 0.47,
+			'von'   => 0.50,
+			'bis'   => 0.57,
 			'titel' => 'Unfall- und Fahrzeuginstandsetzung',
 			'text'  => 'Nach einem Unfall setzen wir Ihr Fahrzeug fachgerecht und nach Herstellervorgaben instand.',
 			'links' => array(
@@ -64,8 +80,8 @@ return array(
 			),
 		),
 		array(
-			'von'   => 0.52,
-			'bis'   => 0.59,
+			'von'   => 0.67,
+			'bis'   => 0.74,
 			'titel' => 'Autoglas',
 			'text'  => 'Steinschlag oder gebrochene Scheibe: Wir reparieren oder tauschen die Verglasung.',
 			'links' => array(
@@ -73,8 +89,8 @@ return array(
 			),
 		),
 		array(
-			'von'   => 0.69,
-			'bis'   => 0.77,
+			'von'   => 0.83,
+			'bis'   => 0.90,
 			'titel' => 'Fahrzeugrestaurierung',
 			'text'  => 'Teil für Teil aufgearbeitet, mit möglichst viel Originalsubstanz.',
 			'links' => array(
@@ -82,7 +98,7 @@ return array(
 			),
 		),
 		array(
-			'von'   => 0.90,
+			'von'   => 0.93,
 			'bis'   => 1.00,
 			'titel' => 'Lackierung',
 			'text'  => 'Vom Kleinteil bis zur kompletten Karosserie, ausschließlich mit hochwertigen Wasserbasislacken.',

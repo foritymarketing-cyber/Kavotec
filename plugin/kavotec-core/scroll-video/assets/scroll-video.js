@@ -42,6 +42,12 @@
 	var sichtbar = true;
 	var laeuft = false;
 	var dpr = 1;
+	var stand = ( cfg.stand && cfg.stand.bilder ) || [];
+	var standUrl = set === cfg.sets.desktop ? cfg.stand.desktop : cfg.stand.mobil;
+	var standImg = [];
+	var standOk = [];
+	var p = 0;
+	var zuletzt = '';
 
 	el.classList.add( 'kv-sv--aktiv' );
 	el.style.setProperty( '--kv-sv-hoehe', cfg.hoehe + 'svh' );
@@ -75,6 +81,7 @@
 			geladen[ i ] = true;
 			if ( i === 0 ) {
 				el.classList.add( 'kv-sv--bereit' );
+				ladeStandbilder();
 			}
 			gezeichnet = -1;
 			anstossen();
@@ -83,6 +90,39 @@
 		img.onerror = ladeNaechstes;
 		img.src = pfad( i );
 		bilder[ i ] = img;
+	}
+
+	function ladeStandbilder() {
+		stand.forEach( function ( s, k ) {
+			var img = new Image();
+			img.decoding = 'async';
+			img.onload = function () {
+				standOk[ k ] = true;
+				zuletzt = '';
+				anstossen();
+			};
+			img.src = standUrl + s.bild + '.webp?v=' + encodeURIComponent( cfg.version );
+			standImg[ k ] = img;
+		} );
+	}
+
+	// Deckkraft eines Standbilds. Mit Videozeit: nur ganz nah am Haltepunkt, wo das Video fast steht.
+	// Ohne Videozeit (Schlussbild): Überblendung über den Scroll-Fortschritt.
+	function deckkraft( s, k ) {
+		var a;
+		if ( s.t !== null ) {
+			a = 1 - Math.abs( aktuell / cfg.fps - s.t ) / cfg.stand.blende;
+			// Das vorletzte Standbild bleibt unter dem Schlussbild stehen.
+			if ( k === stand.length - 2 && stand[ k + 1 ].t === null && p >= stand[ k + 1 ].von - stand[ k + 1 ].ein ) {
+				a = 1;
+			}
+		} else if ( p >= s.von ) {
+			a = 1;
+		} else {
+			a = s.ein > 0 ? 1 - ( s.von - p ) / s.ein : 0;
+		}
+		a = Math.max( 0, Math.min( 1, a ) );
+		return a * a * ( 3 - 2 * a );
 	}
 
 	function naechstesGeladenes( i ) {
@@ -107,6 +147,9 @@
 
 	function zeichne( i ) {
 		var img = bilder[ i ];
+		// Zwischen zwei Videobildern weich überblenden, damit die Bewegung flüssig bleibt.
+		var j = Math.min( n - 1, i + 1 );
+		var anteil = geladen[ j ] && j !== i ? Math.max( 0, Math.min( 1, aktuell - i ) ) : 0;
 		var cw = canvas.width;
 		var ch = canvas.height;
 		var iw = img.naturalWidth;
@@ -120,7 +163,27 @@
 		var h = ih * s;
 		ctx.fillStyle = '#000';
 		ctx.fillRect( 0, 0, cw, ch );
-		ctx.drawImage( img, ( cw - w ) / 2, ( ch - h ) / 2, w, h );
+		var x = ( cw - w ) / 2;
+		var y = ( ch - h ) / 2;
+		ctx.imageSmoothingQuality = 'high';
+		ctx.drawImage( img, x, y, w, h );
+		if ( anteil > 0.02 ) {
+			ctx.globalAlpha = anteil;
+			ctx.drawImage( bilder[ j ], x, y, w, h );
+			ctx.globalAlpha = 1;
+		}
+		stand.forEach( function ( st, k ) {
+			var a = deckkraft( st, k );
+			if ( a <= 0 || ! standOk[ k ] ) {
+				return;
+			}
+			var si = standImg[ k ];
+			var sw = w * st.skala;
+			var sh = sw * si.naturalHeight / si.naturalWidth;
+			ctx.globalAlpha = a;
+			ctx.drawImage( si, x + ( w - sw ) / 2 + st.dx * w, y + ( h - sh ) / 2 + st.dy * h, sw, sh );
+			ctx.globalAlpha = 1;
+		} );
 	}
 
 	function zeitBei( p ) {
@@ -130,6 +193,8 @@
 				var a = s[ k - 1 ];
 				var b = s[ k ];
 				var f = b[ 0 ] === a[ 0 ] ? 0 : ( p - a[ 0 ] ) / ( b[ 0 ] - a[ 0 ] );
+				// Weich anfahren und abbremsen, damit das Video an den Haltepunkten fast stillsteht.
+				f = f * f * f * ( f * ( f * 6 - 15 ) + 10 );
 				return a[ 1 ] + ( b[ 1 ] - a[ 1 ] ) * f;
 			}
 		}
@@ -146,7 +211,7 @@
 	}
 
 	function aktualisiere() {
-		var p = fortschritt();
+		p = fortschritt();
 		ziel = Math.min( n - 1, Math.max( 0, zeitBei( p ) * cfg.fps ) );
 		intro.classList.toggle( 'is-weg', p > cfg.introBis );
 		phasen.forEach( function ( li, i ) {
@@ -163,10 +228,14 @@
 		aktualisiere();
 		var diff = ziel - aktuell;
 		aktuell = Math.abs( diff ) < 0.05 ? ziel : aktuell + diff * 0.22;
-		var i = naechstesGeladenes( Math.round( aktuell ) );
-		if ( i !== -1 && i !== gezeichnet ) {
+		var i = naechstesGeladenes( Math.floor( aktuell ) );
+		var schluessel = i + ':' + stand.map( function ( st ) {
+			return deckkraft( st, stand.indexOf( st ) ).toFixed( 2 );
+		} ).join( ',' ) + ':' + aktuell.toFixed( 2 );
+		if ( i !== -1 && ( i !== gezeichnet || schluessel !== zuletzt ) ) {
 			zeichne( i );
 			gezeichnet = i;
+			zuletzt = schluessel;
 		}
 		if ( sichtbar && aktuell !== ziel ) {
 			anstossen();
@@ -202,6 +271,37 @@
 		} );
 	} );
 
+	// Einrasten: Nach dem Scrollen sanft zum nächsten Haltepunkt, damit immer ein scharfes Standbild stehen bleibt.
+	var rastTimer = null;
+	var rastLaeuft = false;
+	function einrasten() {
+		var r = el.getBoundingClientRect();
+		var strecke = r.height - window.innerHeight;
+		if ( ! cfg.rast || ! cfg.rast.length || strecke <= 0 || r.top > 0 || r.bottom < window.innerHeight ) {
+			return;
+		}
+		var q = fortschritt();
+		var ziel = cfg.rast.reduce( function ( a, b ) {
+			return Math.abs( b - q ) < Math.abs( a - q ) ? b : a;
+		} );
+		var dy = ( ziel - q ) * strecke;
+		if ( Math.abs( dy ) < 4 ) {
+			return;
+		}
+		rastLaeuft = true;
+		window.scrollBy( { top: dy, behavior: 'smooth' } );
+		window.setTimeout( function () {
+			rastLaeuft = false;
+		}, 900 );
+	}
+	function nachScroll() {
+		if ( rastLaeuft ) {
+			return;
+		}
+		window.clearTimeout( rastTimer );
+		rastTimer = window.setTimeout( einrasten, 220 );
+	}
+	window.addEventListener( 'scroll', nachScroll, { passive: true } );
 	window.addEventListener( 'scroll', anstossen, { passive: true } );
 	window.addEventListener( 'resize', function () {
 		groesse();

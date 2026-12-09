@@ -96,6 +96,25 @@ function kavotec_scroll_video_render(): string {
 			),
 		),
 		'version'  => (string) $c['version'],
+		'rast'     => array_map( 'floatval', $c['rast'] ?? array() ),
+		'stand'    => array(
+			'desktop' => KAVOTEC_CORE_URL . 'scroll-video/standbilder/desktop/',
+			'mobil'   => KAVOTEC_CORE_URL . 'scroll-video/standbilder/mobil/',
+			'blende'  => (float) ( $c['blende_s'] ?? 0.35 ),
+			'bilder'  => array_map(
+				static fn( $b ) => array(
+					'bild'  => (string) $b['bild'],
+					't'     => isset( $b['t'] ) ? (float) $b['t'] : null,
+					'von'   => (float) ( $b['von'] ?? 0 ),
+					'bis'   => (float) ( $b['bis'] ?? 0 ),
+					'ein'   => (float) ( $b['ein'] ?? 0 ),
+					'skala' => (float) $b['skala'],
+					'dx'    => (float) $b['dx'],
+					'dy'    => (float) $b['dy'],
+				),
+				$c['standbilder'] ?? array()
+			),
+		),
 	);
 
 	$anzahl = count( $c['phasen'] );
@@ -104,7 +123,7 @@ function kavotec_scroll_video_render(): string {
 <section class="kv-sv" aria-labelledby="kv-start-titel" data-kv-sv="<?php echo esc_attr( wp_json_encode( $js_config ) ); ?>">
 	<div class="kv-sv__buehne">
 		<picture class="kv-sv__poster">
-			<img src="<?php echo esc_url( $frames . 'poster-ende.webp?v=' . rawurlencode( $c['version'] ) ); ?>" data-start="<?php echo esc_url( $frames . 'poster-start.webp?v=' . rawurlencode( $c['version'] ) ); ?>" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
+			<img src="<?php echo esc_url( $frames . 'poster-ende.webp?v=' . rawurlencode( $c['version'] ) ); ?>" data-start="<?php echo esc_url( KAVOTEC_CORE_URL . 'scroll-video/standbilder/desktop/k1.webp?v=' . rawurlencode( $c['version'] ) ); ?>" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
 		</picture>
 		<canvas class="kv-sv__canvas" aria-hidden="true"></canvas>
 		<div class="kv-sv__intro">
