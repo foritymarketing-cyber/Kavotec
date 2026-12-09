@@ -14,8 +14,8 @@ command -v ffmpeg >/dev/null || { echo "ffmpeg fehlt (brew install ffmpeg)"; exi
 [ -f "$SRC" ] || { echo "Video nicht gefunden: $SRC"; exit 1; }
 
 mkdir -p "$OUT/desktop" "$OUT/mobil"
-ffmpeg -v error -i "$SRC" -vf "fps=$FPS,scale=1280:-2" -c:v libwebp -quality 56 -compression_level 6 "$OUT/desktop/%04d.webp"
-ffmpeg -v error -i "$SRC" -vf "fps=$FPS,scale=720:-2"  -c:v libwebp -quality 54 -compression_level 6 "$OUT/mobil/%04d.webp"
+ffmpeg -v error -i "$SRC" -vf "fps=$FPS,scale=1280:-2:flags=lanczos,unsharp=5:5:0.6" -c:v libwebp -quality 78 -compression_level 6 "$OUT/desktop/%04d.webp"
+ffmpeg -v error -i "$SRC" -vf "fps=$FPS,scale=720:-2:flags=lanczos,unsharp=3:3:0.5"  -c:v libwebp -quality 72 -compression_level 6 "$OUT/mobil/%04d.webp"
 
 # Poster: erstes Bild (Start der Animation) und letztes Bild (fertiges Auto, für reduzierte Bewegung und ohne JavaScript).
 ffmpeg -v error -y -i "$SRC" -frames:v 1 -vf "scale=1280:-2" -c:v libwebp -quality 72 "$OUT/poster-start.webp"
