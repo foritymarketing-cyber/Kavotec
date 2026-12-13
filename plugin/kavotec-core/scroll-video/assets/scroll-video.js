@@ -184,6 +184,24 @@
 			ctx.drawImage( si, x + ( w - sw ) / 2 + st.dx * w, y + ( h - sh ) / 2 + st.dy * h, sw, sh );
 			ctx.globalAlpha = 1;
 		} );
+		// Feste Ausblendung an den Bildrändern: Spiegelung und Bildkante verschwinden
+		// in jedem Bild an derselben Stelle, so wirkt kein Rand, als würde er wandern.
+		var unten = ctx.createLinearGradient( 0, y + h * 0.80, 0, y + h * 0.90 );
+		unten.addColorStop( 0, 'rgba(0,0,0,0)' );
+		unten.addColorStop( 1, '#000' );
+		ctx.fillStyle = unten;
+		ctx.fillRect( 0, y + h * 0.80, cw, ch - ( y + h * 0.80 ) );
+		var rand = w * 0.04;
+		var links = ctx.createLinearGradient( x, 0, x + rand, 0 );
+		links.addColorStop( 0, '#000' );
+		links.addColorStop( 1, 'rgba(0,0,0,0)' );
+		ctx.fillStyle = links;
+		ctx.fillRect( 0, 0, x + rand, ch );
+		var rechts = ctx.createLinearGradient( x + w - rand, 0, x + w, 0 );
+		rechts.addColorStop( 0, 'rgba(0,0,0,0)' );
+		rechts.addColorStop( 1, '#000' );
+		ctx.fillStyle = rechts;
+		ctx.fillRect( x + w - rand, 0, cw - ( x + w - rand ), ch );
 	}
 
 	function zeitBei( p ) {
@@ -271,28 +289,58 @@
 		} );
 	} );
 
-	// Einrasten: Nach dem Scrollen sanft zum nächsten Haltepunkt, damit immer ein scharfes Standbild stehen bleibt.
+	// Einrasten: Wer von einem Standbild aus losscrollt und aufhört, wird in derselben
+	// Richtung automatisch bis zum nächsten Standbild weitergeführt.
 	var rastTimer = null;
 	var rastLaeuft = false;
+	var rastEndeTimer = null;
+	var letzterRast = 0; // Index des zuletzt erreichten Haltepunkts
+	function rastIndexBei( q ) {
+		var best = 0;
+		cfg.rast.forEach( function ( v, i ) {
+			if ( Math.abs( v - q ) < Math.abs( cfg.rast[ best ] - q ) ) {
+				best = i;
+			}
+		} );
+		return best;
+	}
 	function einrasten() {
 		var r = el.getBoundingClientRect();
 		var strecke = r.height - window.innerHeight;
-		if ( ! cfg.rast || ! cfg.rast.length || strecke <= 0 || r.top > 0 || r.bottom < window.innerHeight ) {
+		if ( ! cfg.rast || ! cfg.rast.length || strecke <= 0 ) {
+			return;
+		}
+		if ( r.top > 0 || r.bottom < window.innerHeight ) {
+			letzterRast = r.top > 0 ? 0 : cfg.rast.length - 1;
 			return;
 		}
 		var q = fortschritt();
-		var ziel = cfg.rast.reduce( function ( a, b ) {
-			return Math.abs( b - q ) < Math.abs( a - q ) ? b : a;
-		} );
-		var dy = ( ziel - q ) * strecke;
+		var basis = cfg.rast[ letzterRast ];
+		var ziel;
+		if ( Math.abs( q - basis ) * strecke < 12 ) {
+			ziel = letzterRast; // kaum bewegt: am Standbild bleiben
+		} else if ( q > basis ) {
+			ziel = letzterRast;
+			while ( ziel < cfg.rast.length - 1 && cfg.rast[ ziel ] <= q + 0.002 ) {
+				ziel++;
+			}
+		} else {
+			ziel = letzterRast;
+			while ( ziel > 0 && cfg.rast[ ziel ] >= q - 0.002 ) {
+				ziel--;
+			}
+		}
+		letzterRast = ziel;
+		var dy = ( cfg.rast[ ziel ] - q ) * strecke;
 		if ( Math.abs( dy ) < 4 ) {
 			return;
 		}
 		rastLaeuft = true;
 		window.scrollBy( { top: dy, behavior: 'smooth' } );
-		window.setTimeout( function () {
+		window.clearTimeout( rastEndeTimer );
+		rastEndeTimer = window.setTimeout( function () {
 			rastLaeuft = false;
-		}, 900 );
+		}, Math.min( 2500, 700 + Math.abs( dy ) * 0.6 ) );
 	}
 	function nachScroll() {
 		if ( rastLaeuft ) {
@@ -301,12 +349,30 @@
 		window.clearTimeout( rastTimer );
 		rastTimer = window.setTimeout( einrasten, 220 );
 	}
+	if ( 'onscrollend' in window ) {
+		window.addEventListener( 'scrollend', function () {
+			if ( rastLaeuft ) {
+				window.clearTimeout( rastEndeTimer );
+				rastLaeuft = false;
+			}
+		} );
+	}
+	letzterRast = rastIndexBei( fortschritt() );
 	window.addEventListener( 'scroll', nachScroll, { passive: true } );
 	window.addEventListener( 'scroll', anstossen, { passive: true } );
 	window.addEventListener( 'resize', function () {
 		groesse();
 		anstossen();
 	} );
+
+	// Beim Laden immer oben im Hero starten: Der Browser soll die alte Scrollposition
+	// nicht wiederherstellen, sonst rastet die Seite mitten im Video ein.
+	if ( 'scrollRestoration' in window.history ) {
+		window.history.scrollRestoration = 'manual';
+	}
+	if ( ! window.location.hash ) {
+		window.scrollTo( 0, 0 );
+	}
 
 	groesse();
 	aktualisiere();
