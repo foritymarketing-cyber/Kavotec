@@ -25,6 +25,16 @@ add_action(
 	'wp_enqueue_scripts',
 	static function () {
 		wp_enqueue_style( 'kavotec', get_stylesheet_uri(), array(), (string) filemtime( get_stylesheet_directory() . '/style.css' ) );
+		wp_enqueue_script(
+			'kavotec-nav-hover',
+			get_theme_file_uri( 'assets/js/nav-hover.js' ),
+			array(),
+			(string) filemtime( get_theme_file_path( 'assets/js/nav-hover.js' ) ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
 	}
 );
 

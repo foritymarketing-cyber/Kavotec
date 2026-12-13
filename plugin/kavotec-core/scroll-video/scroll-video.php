@@ -145,7 +145,6 @@ function kavotec_scroll_video_render(): string {
 			</li>
 			<?php endforeach; ?>
 		</ol>
-		<div class="kv-sv__fortschritt" aria-hidden="true"><i></i></div>
 	</div>
 </section>
 	<?php

@@ -14,7 +14,6 @@
 .kv-sv__text { margin: 0.4rem 0 0; color: var(--kv-leise); max-width: 40ch; }
 .kv-sv__links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.9rem 0 0; }
 .kv-sv__links a { display: inline-block; padding: 0.55rem 1rem; background: var(--kv-gelb); color: var(--kv-dunkel); font-weight: 600; text-decoration: none; }
-.kv-sv__links a::after { content: " \2192"; }
 .kv-sv__links a:hover, .kv-sv__links a:focus-visible { background: var(--kv-text); color: var(--kv-dunkel); }
 
 /* Aktiv */

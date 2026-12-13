@@ -132,9 +132,7 @@ img { height: auto; max-width: 100%; display: block; }
 .kv-einstieg h3 { font-size: var(--wp--preset--font-size--titel-m); margin: 0 0 1rem; }
 .kv-einstieg p { color: var(--kv-leise); margin: 0 0 1.5rem; }
 .kv-pfeil { font-family: var(--wp--preset--font-family--display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--kv-gelb); }
-.kv-pfeil::after { content: " →"; transition: margin 0.2s; }
 .kv-einstieg:hover h3 { color: var(--kv-gelb); }
-.kv-einstieg:hover .kv-pfeil::after { margin-left: 0.4rem; }
 @media (max-width: 781px) {
 	.kv-einstiege { grid-template-columns: 1fr; }
 	.kv-einstieg { padding-right: 0; }
@@ -145,22 +143,19 @@ img { height: auto; max-width: 100%; display: block; }
 .kv-leistungen { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--kv-linie); counter-reset: kv-leistung; }
 .kv-leistungen li { max-width: none; border-bottom: 1px solid var(--kv-linie); counter-increment: kv-leistung; }
 .kv-leistungen a {
-	display: grid; grid-template-columns: 4.5rem minmax(0, 1.2fr) minmax(0, 1fr) auto; align-items: baseline; gap: 1.5rem;
+	display: grid; grid-template-columns: 4.5rem minmax(0, 1.2fr) minmax(0, 1fr); align-items: baseline; gap: 1.5rem;
 	padding: 1.6rem 0; text-decoration: none; color: inherit; transition: padding 0.25s, background 0.25s;
 }
 .kv-leistungen a::before { content: counter(kv-leistung, decimal-leading-zero); font-family: var(--wp--preset--font-family--display); font-weight: 600; color: var(--kv-gelb); font-size: 0.95rem; letter-spacing: 0.1em; }
 .kv-leistungen strong { font-family: var(--wp--preset--font-family--display); font-weight: 800; font-size: var(--wp--preset--font-size--titel-s); line-height: 1.1; }
 .kv-leistungen span { color: var(--kv-leise); }
-.kv-leistungen a::after { content: "→"; font-size: 1.5rem; color: var(--kv-gelb); transition: transform 0.25s; }
 .kv-leistungen a:hover { background: var(--kv-flaeche); padding-inline: 1rem; }
 .kv-leistungen a:hover strong { color: var(--kv-gelb); }
-.kv-leistungen a:hover::after { transform: translateX(6px); }
 @media (max-width: 781px) {
-	.kv-leistungen a { grid-template-columns: 2.5rem 1fr auto; gap: 0.25rem 1rem; padding: 1.25rem 0; }
+	.kv-leistungen a { grid-template-columns: 2.5rem 1fr; gap: 0.25rem 1rem; padding: 1.25rem 0; }
 	.kv-leistungen span { grid-column: 2; }
 	.kv-leistungen strong { font-size: 1.2rem; hyphens: auto; overflow-wrap: anywhere; }
 	.kv-leistungen a > * { min-width: 0; }
-	.kv-leistungen a::after { grid-row: 1; grid-column: 3; }
 }
 
 /* Bild und Text, ungleich */
@@ -217,7 +212,8 @@ img { height: auto; max-width: 100%; display: block; }
 .kv-hero__aktionen a.kv-telefon { font-family: var(--wp--preset--font-family--display); font-weight: 700; text-decoration: none; }
 .kv-hero__bild img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
 .kv-breadcrumb { font-size: var(--wp--preset--font-size--klein); color: var(--kv-leise); margin-bottom: 1.5rem; }
-.kv-breadcrumb a { color: var(--kv-leise); }
+.kv-breadcrumb a { color: var(--kv-gelb); text-decoration: none; }
+.kv-breadcrumb a:hover { color: var(--kv-text); }
 @media (max-width: 960px) { .kv-hero { grid-template-columns: 1fr; } .kv-hero__bild { order: -1; } .kv-hero__bild img { aspect-ratio: 16 / 9; } }
 
 .kv-button { display: inline-block; background: var(--kv-gelb); color: var(--kv-dunkel) !important; text-decoration: none; font-family: var(--wp--preset--font-family--display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.95rem 1.6rem; }
@@ -260,7 +256,7 @@ img { height: auto; max-width: 100%; display: block; }
 .kv-footer address { font-style: normal; margin-bottom: 0.75rem; }
 .kv-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
 .kv-footer a { text-decoration: none; }
-.kv-footer a:hover { text-decoration: underline; }
+.kv-footer a:hover { color: var(--kv-gelb); }
 .kv-footer__copy { color: var(--kv-leise); font-size: var(--wp--preset--font-size--klein); margin-top: var(--wp--preset--spacing--50); padding-top: 1.25rem; border-top: 1px solid var(--kv-linie); }
 @media (max-width: 900px) { .kv-footer__grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .kv-footer__grid { grid-template-columns: 1fr; } }
@@ -304,3 +300,131 @@ img { height: auto; max-width: 100%; display: block; }
 .kv-projekt__fahrzeug { color: var(--kv-leise); }
 .kv-projekt .wp-block-post-terms a { color: var(--kv-gelb); text-decoration: none; }
 .wp-block-query-pagination { margin-top: var(--wp--preset--spacing--50); gap: 1rem; }
+
+/* =========================================================
+   Navigation: Schriftstärke-Hover (500 → 800, von der Mitte aus)
+   ========================================================= */
+.kv-nav { font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 1rem; }
+.kv-nav .wp-block-navigation__container { gap: 2rem; }
+.kv-nav .wp-block-navigation-item__content { color: var(--kv-leise); transition: color 0.25s; }
+.kv-nav .wp-block-navigation-item__content:hover,
+.kv-nav .wp-block-navigation-item__content:focus-visible,
+.kv-nav .current-menu-item > .wp-block-navigation-item__content,
+.kv-nav .wp-block-navigation-item.has-child:hover > .wp-block-navigation-item__content { color: var(--kv-text); }
+.kv-nav .current-menu-item > .wp-block-navigation-item__content { font-variation-settings: "wght" 800; }
+.kv-nav .wp-block-navigation__submenu-icon { color: var(--kv-leise); }
+
+.kv-vfh { display: inline-grid; }
+.kv-vfh > .kv-vfh__mass, .kv-vfh > .kv-vfh__zeichen { grid-area: 1 / 1; white-space: nowrap; }
+.kv-vfh__mass { visibility: hidden; font-variation-settings: "wght" 800; }
+.kv-vfh__zeichen { justify-self: center; }
+.kv-vfh__z {
+	display: inline-block;
+	font-variation-settings: "wght" 500;
+	transition: font-variation-settings 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+	transition-delay: var(--kv-vfh-d, 0ms);
+}
+.wp-block-navigation-item__content:hover .kv-vfh__z,
+.wp-block-navigation-item__content:focus-visible .kv-vfh__z,
+.current-menu-item > .wp-block-navigation-item__content .kv-vfh__z { font-variation-settings: "wght" 800; }
+
+@media (min-width: 600px) and (max-width: 1080px) {
+	.kv-nav { font-size: 0.9rem; letter-spacing: 0; }
+	.kv-nav .wp-block-navigation__container { gap: 1.25rem; }
+}
+
+/* =========================================================
+   Header als schwebende schwarze Leiste (Pill)
+   ========================================================= */
+:root { --kv-header-h: 92px; --kv-pill-h: 64px; }
+.kv-header {
+	background: var(--kv-dunkel);
+	border-bottom: 0;
+	padding: 14px var(--kv-rand);
+}
+.kv-header__inner {
+	position: relative;
+	min-height: var(--kv-pill-h);
+	gap: 1.5rem;
+	padding: 0 8px 0 1.5rem;
+	border-radius: 999px;
+	/* Kein backdrop-filter und kein transform: sonst wird das Mobilmenü eingesperrt. */
+	background:
+		linear-gradient(180deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0) 45%),
+		radial-gradient(120% 220% at 50% 50%, #1c1e21 0%, #121315 60%, #0b0c0d 100%);
+	border: 1px solid rgba(255,255,255,0.14);
+	box-shadow:
+		inset 0 1px 0 rgba(255,255,255,0.16),
+		inset 0 -1px 0 rgba(0,0,0,0.6),
+		inset 0 0 0 3px rgba(255,255,255,0.025),
+		0 0 0 1px rgba(0,0,0,0.9),
+		0 18px 40px -12px rgba(0,0,0,0.85),
+		0 4px 12px rgba(0,0,0,0.5);
+}
+.kv-header__inner > .kv-logo { flex: 0 0 auto; }
+.kv-header__inner .kv-logo__word { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 1.25rem; }
+
+/* Navigation mittig */
+.kv-nav { flex: 1 1 auto; justify-content: center !important; }
+.kv-nav .wp-block-navigation__container { justify-content: center; gap: 2.5rem; }
+.kv-nav .wp-block-navigation__submenu-container {
+	background: #121315 !important;
+	border: 1px solid rgba(255,255,255,0.12) !important;
+	border-radius: 18px;
+	padding: 0.6rem 0 !important;
+	margin-top: 0.75rem;
+	box-shadow: 0 18px 40px -12px rgba(0,0,0,0.9);
+}
+
+/* Anruf-Button als helle Pille rechts */
+.kv-header__phone {
+	flex-direction: row; align-items: center; gap: 0.5rem;
+	min-height: calc(var(--kv-pill-h) - 16px);
+	padding: 0 1.5rem;
+	border-radius: 999px;
+	background: var(--kv-gelb);
+	color: #0b0c0d;
+	box-shadow: inset 0 -1px 0 rgba(0,0,0,0.18), 0 2px 6px rgba(0,0,0,0.45);
+	transition: background 0.25s, color 0.25s;
+}
+.kv-header__phone-label { font-size: 1rem; letter-spacing: 0; text-transform: none; font-weight: 600; }
+.kv-header__phone-label::after { content: " ·"; }
+.kv-header__phone-number { font-weight: 600; font-size: 1rem; }
+.kv-header__phone:hover,
+.kv-header__phone:focus-visible { background: #000; color: #fff; box-shadow: none; }
+
+@media (max-width: 1080px) {
+	.kv-header__phone-label { display: none; }
+	.kv-nav .wp-block-navigation__container { gap: 1.25rem; }
+	.kv-header__inner { padding-left: 1.1rem; gap: 1rem; }
+}
+@media (max-width: 600px) {
+	:root { --kv-header-h: 76px; --kv-pill-h: 56px; }
+	.kv-header { padding: 10px 0.75rem; }
+	.kv-header__inner { padding: 0 6px 0 1rem; gap: 0.5rem; }
+	.kv-header__inner .kv-logo__word { font-size: 1.1rem; }
+	.kv-header__phone { padding: 0 1rem; }
+	.kv-header__phone-number { font-size: 0.9rem; }
+	.kv-nav { flex: 0 0 auto; justify-content: flex-end !important; }
+}
+
+/* Links: Hervorhebung durch Gelb statt Unterstreichung */
+a { text-decoration: none; }
+.kv-main a:not([class]) { color: var(--kv-gelb); }
+.kv-main a:not([class]):hover { color: var(--kv-text); }
+.kv-kontaktband a:not([class]) { color: var(--kv-dunkel); }
+/* Bisher nicht unterstrichene Links behalten ihre Textfarbe */
+.kv-footer a:not(:hover), .kv-verwandt a:not(:hover), .kv-filter a:not(:hover):not([aria-current="page"]),
+.kv-projektkarte h2 a:not(:hover), .kv-hero__aktionen a.kv-telefon:not(:hover), .kv-logo { color: var(--kv-text); }
+.kv-projektkarte h2 a:hover, .kv-hero__aktionen a.kv-telefon:hover { color: var(--kv-gelb); }
+
+/* Untermenü „Leistungen“: helle Schrift auf dunklem Grund */
+.kv-nav .wp-block-navigation__submenu-container { color: var(--kv-text) !important; }
+.kv-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content { color: var(--kv-text) !important; }
+.kv-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content:hover,
+.kv-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content:focus-visible { color: var(--kv-gelb) !important; }
+
+/* Anruf-Button: nur „Rufen Sie uns an.“ */
+.kv-header__phone .kv-header__phone-label { display: inline !important; font-size: 1rem; font-weight: 600; }
+.kv-header__phone-label::after { content: none; }
+@media (max-width: 600px) { .kv-header__phone .kv-header__phone-label { font-size: 0.85rem; } }

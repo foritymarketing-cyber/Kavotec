@@ -273,14 +273,14 @@
 			},
 			"link": {
 				"color": {
-					"text": "var(--wp--preset--color--hell)"
+					"text": "var(--wp--preset--color--akzent)"
 				},
 				"typography": {
-					"textDecoration": "underline"
+					"textDecoration": "none"
 				},
 				":hover": {
 					"color": {
-						"text": "var(--wp--preset--color--akzent)"
+						"text": "var(--wp--preset--color--hell)"
 					}
 				}
 			},

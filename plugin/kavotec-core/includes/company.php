@@ -188,9 +188,9 @@ add_shortcode(
 	'kavotec_anruf',
 	static function (): string {
 		return sprintf(
-			'<a class="kv-header__phone" href="%1$s"><span class="kv-header__phone-label">Anrufen</span><span class="kv-header__phone-number">%2$s</span></a>',
+			'<a class="kv-header__phone" href="%1$s" title="%2$s" aria-label="Rufen Sie uns an: %2$s"><span class="kv-header__phone-label">Rufen Sie uns an.</span></a>',
 			esc_attr( kavotec_company_tel_href() ),
-			esc_html( kavotec_company( 'telefon_anzeige' ) )
+			esc_attr( kavotec_company( 'telefon_anzeige' ) )
 		);
 	}
 );
