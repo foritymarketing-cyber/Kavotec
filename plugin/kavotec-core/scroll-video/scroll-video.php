@@ -134,7 +134,8 @@ function kavotec_scroll_video_render(): string {
 		<ol class="kv-sv__phasen">
 			<?php foreach ( $c['phasen'] as $i => $phase ) : ?>
 			<li class="kv-sv__phase" data-phase="<?php echo (int) $i; ?>">
-				<span class="kv-sv__zaehler"><?php echo esc_html( sprintf( '%02d / %02d', $i + 1, $anzahl ) ); ?></span>
+				<span class="kv-sv__segmente" aria-hidden="true"><?php for ( $s = 0; $s < $anzahl; $s++ ) : ?><i<?php echo $s <= $i ? ' class="an"' : ''; ?>></i><?php endfor; ?></span>
+				<span class="screen-reader-text"><?php echo esc_html( sprintf( 'Schritt %d von %d', $i + 1, $anzahl ) ); ?></span>
 				<p class="kv-sv__titel"><?php echo esc_html( $phase['titel'] ); ?></p>
 				<p class="kv-sv__text"><?php echo esc_html( $phase['text'] ); ?></p>
 				<p class="kv-sv__links">

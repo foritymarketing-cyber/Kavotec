@@ -297,7 +297,7 @@
 					"letterSpacing": "0.04em"
 				},
 				"border": {
-					"radius": "0"
+					"radius": "999px"
 				},
 				"spacing": {
 					"padding": {

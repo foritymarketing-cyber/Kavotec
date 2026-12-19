@@ -428,3 +428,36 @@ a { text-decoration: none; }
 .kv-header__phone .kv-header__phone-label { display: inline !important; font-size: 1rem; font-weight: 600; }
 .kv-header__phone-label::after { content: none; }
 @media (max-width: 600px) { .kv-header__phone .kv-header__phone-label { font-size: 0.85rem; } }
+
+/* =========================================================
+   Rundere Formen (2026-12-19)
+   ========================================================= */
+:root { --kv-radius-s: 10px; --kv-radius: 18px; --kv-radius-l: 28px; --kv-pill: 999px; }
+
+/* Buttons und Chips als Pillen */
+.kv-button, .wp-element-button, .wp-block-button__link { border-radius: var(--kv-pill) !important; }
+.kv-filter a, .kv-verwandt a { border-radius: var(--kv-pill); }
+
+/* Platzhalter-Box */
+.kv-platzhalter { border-radius: var(--kv-radius); }
+
+/* Bewertungen: einzelne abgerundete Boxen statt Spalten mit Trennlinien */
+.kv-bewertungen { border-top: 0; gap: 1rem; }
+.kv-bewertung, .kv-bewertung + .kv-bewertung {
+	padding: 1.75rem; border: 1px solid var(--kv-linie); border-radius: var(--kv-radius);
+	background: var(--kv-flaeche);
+}
+.kv-bewertungen__fuss { border-top: 0; padding-top: 1rem; }
+@media (max-width: 781px) {
+	.kv-bewertung, .kv-bewertung + .kv-bewertung { padding: 1.5rem; border: 1px solid var(--kv-linie); }
+}
+
+/* Bilder */
+.kv-split__bild img, .kv-hero__bild img, .kv-bildband img, .kv-projektkarte img, .wp-block-post-featured-image img { border-radius: var(--kv-radius); }
+
+/* Kontaktband als abgerundete Fläche mit Rand */
+.kv-kontaktband { max-width: calc(var(--kv-breit) - 2 * var(--kv-rand)); margin-inline: auto !important; border-radius: var(--kv-radius-l); }
+@media (max-width: 1400px) { .kv-kontaktband { margin-inline: var(--kv-rand) !important; } }
+
+/* Leistungsliste: Hover-Fläche abgerundet */
+.kv-leistungen a { border-radius: var(--kv-radius-s); }

@@ -46,3 +46,13 @@
 @media (prefers-reduced-motion: reduce) {
 	.kv-sv__intro, .kv-sv__phase, .kv-sv__canvas { transition: none !important; }
 }
+
+/* Rundere Formen (2026-12-19) */
+.kv-sv--aktiv .kv-sv__phase { border-radius: 18px; }
+.kv-sv__links a { border-radius: 999px; padding-inline: 1.15rem; }
+
+/* Fortschritt als Segmente statt „01 / 05“ (2026-12-19) */
+.kv-sv__segmente { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; margin: 0 0 0.9rem; max-width: 100%; }
+.kv-sv__segmente i { display: block; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.15); }
+.kv-sv__segmente i.an { background: var(--kv-gelb); }
+.kv-sv__segmente + .screen-reader-text + .kv-sv__titel { margin-top: 0; }
