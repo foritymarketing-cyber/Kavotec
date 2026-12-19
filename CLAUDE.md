@@ -110,3 +110,10 @@ Am Ende jeder Änderung kurz angeben:
 - Was wurde geändert
 - Ergebnis der Prüfung (unauffällig / angepasst / Rückfrage nötig), bei reinen Textänderungen mit Hinweis, dass nur Marketing und SEO geprüft wurden
 - Offene Punkte, falls vorhanden
+
+## Kosten und Credits
+
+- Nie etwas benutzen, das Geld kostet oder Credits verbraucht, ohne vorher zu fragen.
+- Das gilt für Higgsfield (Bild-, Video- und Audio-Generierung), alle anderen kostenpflichtigen Tools, APIs und Dienste und auch für kleine Beträge.
+- Vor jeder solchen Aktion: Kostenvoranschlag nennen, Zustimmung abwarten, erst dann ausführen.
+- Kostenlose Arbeit (Code, Zeichnen, Rendern, ffmpeg) ist davon nicht betroffen.
