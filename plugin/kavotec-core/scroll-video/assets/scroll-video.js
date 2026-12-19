@@ -211,8 +211,14 @@
 				var a = s[ k - 1 ];
 				var b = s[ k ];
 				var f = b[ 0 ] === a[ 0 ] ? 0 : ( p - a[ 0 ] ) / ( b[ 0 ] - a[ 0 ] );
-				// Weich anfahren und abbremsen, damit das Video an den Haltepunkten fast stillsteht.
-				f = f * f * f * ( f * ( f * 6 - 15 ) + 10 );
+				// Am Haltepunkt weich anfahren und abbremsen, dazwischen gleichmäßig:
+				// so läuft jede Animation mit gleichbleibendem Tempo, ohne Spitze in der Mitte.
+				if ( a[ 1 ] !== b[ 1 ] ) {
+					var e = 0.2;
+					f = f < e ? ( f * f ) / ( 2 * e * ( 1 - e ) )
+						: f > 1 - e ? 1 - ( ( 1 - f ) * ( 1 - f ) ) / ( 2 * e * ( 1 - e ) )
+						: ( f - e / 2 ) / ( 1 - e );
+				}
 				return a[ 1 ] + ( b[ 1 ] - a[ 1 ] ) * f;
 			}
 		}
