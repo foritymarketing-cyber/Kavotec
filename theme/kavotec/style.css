@@ -461,3 +461,24 @@ a { text-decoration: none; }
 
 /* Leistungsliste: Hover-Fläche abgerundet */
 .kv-leistungen a { border-radius: var(--kv-radius-s); }
+
+/* Untermenü bleibt offen, wenn der Cursor von „Leistungen“ nach unten wandert:
+   unsichtbare Brücke über den Abstand zwischen Menüpunkt und Liste. */
+.kv-nav .wp-block-navigation-item.has-child > .wp-block-navigation__submenu-container::before {
+	content: ""; position: absolute; left: 0; right: 0; top: -1.25rem; height: 1.25rem;
+}
+
+/* Seitenkopf der Unterseiten wie auf der Startseite (2026-12-19):
+   Bild über die ganze Breite, Text unten links darüber, Brotkrümel als gelbe Dachzeile. */
+.kv-hero { position: relative; display: flex; align-items: flex-end; max-width: none; margin: 0; padding: 0; gap: 0; min-height: calc(100svh - var(--kv-header-h)); background: #000; overflow: hidden; }
+.kv-hero .kv-hero__bild { position: absolute; inset: 0; margin: 0; order: 0; }
+.kv-hero .kv-hero__bild img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; border-radius: 0; }
+.kv-hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+	background: linear-gradient(90deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0) 70%), linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.5) 65%, rgba(0,0,0,0.9) 100%); }
+.kv-hero > div { position: relative; z-index: 2; width: 100%; max-width: var(--kv-breit); margin-inline: auto; padding: var(--wp--preset--spacing--60) var(--kv-rand) var(--wp--preset--spacing--60); }
+.kv-hero .kv-breadcrumb { font-family: var(--wp--preset--font-family--display); font-weight: 600; font-size: var(--wp--preset--font-size--klein); letter-spacing: 0.14em; text-transform: uppercase; color: var(--kv-gelb); margin: 0 0 1rem; }
+.kv-hero .kv-breadcrumb a { color: var(--kv-gelb); }
+.kv-hero .kv-breadcrumb a:hover { color: var(--kv-text); }
+.kv-hero h1 { font-size: var(--wp--preset--font-size--titel-l); max-width: 14ch; }
+.kv-hero .kv-hero__intro { max-width: 46ch; margin: 1.25rem 0 2rem; }
+@media (max-width: 767px) { .kv-hero { min-height: 78svh; } }

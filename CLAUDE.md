@@ -26,6 +26,14 @@ Ablauf bei jeder Aufgabe:
 3. Nur wenn alle relevanten Punkte erfüllt sind: Änderung als final markieren.
 4. Bei Unklarheiten, fehlenden Informationen oder mehreren sinnvollen Optionen **aktiv nachfragen**, nicht raten und keine stillschweigenden Annahmen treffen.
 
+## Vorgaben prüfen vor jeder Änderung (immer)
+
+Vor jeder Änderung prüfen, ob es im Projekt bereits Vorgaben dazu gibt, zum Beispiel in dieser Datei, in `MASTER-PROMPT.md`, `PROJECT-PLAN.md`, `docs/`, in Kommentaren im Code (etwa `config.php`) oder in getroffenen Entscheidungen.
+
+- Gibt es Vorgaben, die Änderung daran ausrichten und die Vorgaben einhalten.
+- Mich in der Antwort ausdrücklich darauf hinweisen, dass es Vorgaben gibt: welche, wo sie stehen und wie sie berücksichtigt wurden.
+- Widerspricht mein Wunsch einer Vorgabe, nicht stillschweigend eine Seite wählen, sondern auf den Widerspruch hinweisen und nachfragen.
+
 ## Sitemap-Pflege (immer)
 
 WordPress erzeugt die Sitemap automatisch (`/wp-sitemap.xml`). Betrifft eine Änderung die Seitenstruktur (neue Seite, gelöschte Seite, geänderte URL, neuer Inhaltstyp oder neue Taxonomie), wird die Sitemap im selben Arbeitsschritt geprüft, nicht erst auf Nachfrage:
