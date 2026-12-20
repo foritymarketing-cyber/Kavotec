@@ -35,6 +35,44 @@ add_action(
 				'strategy'  => 'defer',
 			)
 		);
+		if ( is_front_page() ) {
+			wp_enqueue_script(
+				'kavotec-leistungen-bild',
+				get_theme_file_uri( 'assets/js/leistungen-bild.js' ),
+				array(),
+				(string) filemtime( get_theme_file_path( 'assets/js/leistungen-bild.js' ) ),
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+			wp_localize_script(
+				'kavotec-leistungen-bild',
+				'kavotecLeistungenBild',
+				array(
+					'desktop' => get_theme_file_uri( 'assets/img/leistungen-hintergrund.webp' ),
+					'mobil'   => get_theme_file_uri( 'assets/img/leistungen-hintergrund-mobil.webp' ),
+				)
+			);
+			wp_enqueue_script(
+				'kavotec-fachbetrieb-bild',
+				get_theme_file_uri( 'assets/js/fachbetrieb-bild.js' ),
+				array(),
+				(string) filemtime( get_theme_file_path( 'assets/js/fachbetrieb-bild.js' ) ),
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+			wp_localize_script(
+				'kavotec-fachbetrieb-bild',
+				'kavotecFachbetriebBild',
+				array(
+					'desktop' => get_theme_file_uri( 'assets/img/fachbetrieb-hintergrund.webp' ),
+					'mobil'   => get_theme_file_uri( 'assets/img/fachbetrieb-hintergrund-mobil.webp' ),
+				)
+			);
+		}
 	}
 );
 
