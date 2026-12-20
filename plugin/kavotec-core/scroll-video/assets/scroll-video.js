@@ -298,6 +298,7 @@
 	// Einrasten: Wer von einem Standbild aus losscrollt und aufhört, wird in derselben
 	// Richtung automatisch bis zum nächsten Standbild weitergeführt.
 	var rastTimer = null;
+	var fahrt = null;
 	var rastLaeuft = false;
 	var rastEndeTimer = null;
 	var letzterRast = 0; // Index des zuletzt erreichten Haltepunkts
@@ -323,8 +324,9 @@
 		var q = fortschritt();
 		var basis = cfg.rast[ letzterRast ];
 		var ziel;
-		if ( Math.abs( q - basis ) * strecke < 12 ) {
-			ziel = letzterRast; // kaum bewegt: am Standbild bleiben
+		var naechster = rastIndexBei( q );
+		if ( Math.abs( q - cfg.rast[ naechster ] ) * strecke < 80 ) {
+			ziel = naechster; // fast an einem Standbild: dort einrasten
 		} else if ( q > basis ) {
 			ziel = letzterRast;
 			while ( ziel < cfg.rast.length - 1 && cfg.rast[ ziel ] <= q + 0.002 ) {
@@ -349,7 +351,7 @@
 		}, Math.min( 2500, 700 + Math.abs( dy ) * 0.6 ) );
 	}
 	function nachScroll() {
-		if ( rastLaeuft ) {
+		if ( rastLaeuft || fahrt ) {
 			return;
 		}
 		window.clearTimeout( rastTimer );
@@ -357,13 +359,154 @@
 	}
 	if ( 'onscrollend' in window ) {
 		window.addEventListener( 'scrollend', function () {
-			if ( rastLaeuft ) {
+			if ( rastLaeuft && ! fahrt ) {
 				window.clearTimeout( rastEndeTimer );
 				rastLaeuft = false;
 			}
 		} );
 	}
 	letzterRast = rastIndexBei( fortschritt() );
+
+	// Eine Scrollgeste = ein Standbild weiter. Mausrad, Trackpad, Touch und Tasten werden im
+	// Video abgefangen; die Seite fährt selbst zum nächsten Haltepunkt, egal wie kräftig die
+	// Geste war. Am ersten und letzten Haltepunkt scrollt die Seite normal weiter.
+	var gestenEnde = 0;
+	function imVideo() {
+		var r = el.getBoundingClientRect();
+		return r.top <= 1 && r.bottom >= window.innerHeight - 1;
+	}
+	function fahreZu( idx ) {
+		var r = el.getBoundingClientRect();
+		var strecke = r.height - window.innerHeight;
+		var start = window.scrollY;
+		var ziel = start + r.top + cfg.rast[ idx ] * strecke;
+		var von = zeitBei( fortschritt() );
+		var bis = zeitBei( cfg.rast[ idx ] );
+		var dauer = Math.min( 1500, 380 + Math.abs( bis - von ) * 130 );
+		var t0 = null;
+		letzterRast = idx;
+		rastLaeuft = true;
+		window.clearTimeout( rastTimer );
+		if ( fahrt ) {
+			window.cancelAnimationFrame( fahrt );
+		}
+		function tick( ts ) {
+			if ( t0 === null ) {
+				t0 = ts;
+			}
+			var u = Math.min( 1, ( ts - t0 ) / dauer );
+			var k = u < 0.5 ? 2 * u * u : 1 - Math.pow( -2 * u + 2, 2 ) / 2;
+			window.scrollTo( 0, start + ( ziel - start ) * k );
+			if ( u < 1 ) {
+				fahrt = window.requestAnimationFrame( tick );
+			} else {
+				fahrt = null;
+				window.setTimeout( function () {
+					rastLaeuft = false;
+					if ( vorgemerkt ) {
+						var d = vorgemerkt;
+						vorgemerkt = 0;
+						geste( d );
+					}
+				}, 60 );
+			}
+		}
+		fahrt = window.requestAnimationFrame( tick );
+	}
+	// Liefert true, wenn die Geste abgefangen wurde.
+	function geste( richtung ) {
+		if ( ! cfg.rast || cfg.rast.length < 2 || ! imVideo() ) {
+			return false;
+		}
+		var q = fortschritt();
+		var idx = fahrt ? letzterRast : rastIndexBei( q );
+		var ziel;
+		if ( fahrt ) {
+			return true; // läuft schon: weitere Impulse derselben Geste schlucken
+		}
+		if ( richtung > 0 ) {
+			ziel = cfg.rast[ idx ] > q + 0.002 ? idx : idx + 1;
+			if ( ziel > cfg.rast.length - 1 ) {
+				return false; // Ende: normal weiterscrollen
+			}
+		} else {
+			ziel = cfg.rast[ idx ] < q - 0.002 ? idx : idx - 1;
+			if ( ziel < 0 ) {
+				return false;
+			}
+		}
+		fahreZu( ziel );
+		return true;
+	}
+	// Neue Geste erkennen: Pause seit dem letzten Impuls, Richtungswechsel oder wieder
+	// stärker werdende Impulse (ein neuer Wisch statt des abklingenden Trackpad-Nachlaufs).
+	var vorgemerkt = 0;
+	var letzteStaerke = 0;
+	var letzteRichtung = 0;
+	var gestenStart = 0;
+	var tiefst = 0;
+	window.addEventListener( 'wheel', function ( ev ) {
+		if ( ! imVideo() || Math.abs( ev.deltaY ) < Math.abs( ev.deltaX ) ) {
+			return;
+		}
+		var jetzt = Date.now();
+		var staerke = Math.abs( ev.deltaY );
+		var richtung = ev.deltaY > 0 ? 1 : -1;
+		var neu = jetzt - gestenEnde > 180 || richtung !== letzteRichtung || ( ! fahrt && jetzt - gestenStart > 350 && staerke > tiefst * 3 && staerke > 20 );
+		if ( neu ) {
+			gestenStart = jetzt;
+		}
+		gestenEnde = jetzt;
+		letzteStaerke = staerke;
+		letzteRichtung = richtung;
+		tiefst = neu ? staerke : Math.min( tiefst, staerke );
+		if ( fahrt ) {
+			ev.preventDefault(); // während der Fahrt alles schlucken, am Standbild wird angehalten
+			return;
+		}
+		if ( neu && geste( richtung ) ) {
+			ev.preventDefault();
+			return;
+		}
+		var q = fortschritt();
+		if ( ! neu && q > 0.001 && q < 0.999 ) {
+			ev.preventDefault(); // Nachlauf der letzten Geste schlucken
+		}
+	}, { passive: false } );
+	var touchY = null;
+	var touchGefangen = false;
+	window.addEventListener( 'touchstart', function ( ev ) {
+		touchY = ev.touches.length === 1 ? ev.touches[ 0 ].clientY : null;
+		touchGefangen = false;
+	}, { passive: true } );
+	window.addEventListener( 'touchmove', function ( ev ) {
+		if ( touchY === null ) {
+			return;
+		}
+		var dy = touchY - ev.touches[ 0 ].clientY;
+		if ( touchGefangen || fahrt ) {
+			ev.preventDefault();
+			return;
+		}
+		if ( Math.abs( dy ) > 12 && geste( dy > 0 ? 1 : -1 ) ) {
+			touchGefangen = true;
+			ev.preventDefault();
+		}
+	}, { passive: false } );
+	window.addEventListener( 'keydown', function ( ev ) {
+		if ( ev.defaultPrevented || ev.altKey || ev.ctrlKey || ev.metaKey ) {
+			return;
+		}
+		var tag = ( document.activeElement && document.activeElement.tagName ) || '';
+		if ( /INPUT|TEXTAREA|SELECT/.test( tag ) ) {
+			return;
+		}
+		var vor = [ 'ArrowDown', 'PageDown', ' ' ].indexOf( ev.key ) !== -1 && ! ( ev.key === ' ' && ev.shiftKey );
+		var zurueck = [ 'ArrowUp', 'PageUp' ].indexOf( ev.key ) !== -1 || ( ev.key === ' ' && ev.shiftKey );
+		if ( ( vor || zurueck ) && geste( vor ? 1 : -1 ) ) {
+			ev.preventDefault();
+		}
+	} );
 	window.addEventListener( 'scroll', nachScroll, { passive: true } );
 	window.addEventListener( 'scroll', anstossen, { passive: true } );
 	window.addEventListener( 'resize', function () {
@@ -373,12 +516,122 @@
 
 	// Beim Laden immer oben im Hero starten: Der Browser soll die alte Scrollposition
 	// nicht wiederherstellen, sonst rastet die Seite mitten im Video ein.
+	// Überspringen-Button: springt ans Ende des Videos, zum Inhalt darunter.
+	var skip = el.querySelector( '.kv-sv__skip' );
+	if ( skip ) {
+		skip.hidden = false;
+		// Richtung merken: Wer nach unten scrollt, springt ans Videoende, wer von unten
+		// wieder hochscrollt, ganz nach oben zum Anfang.
+		var hoch = false;
+		var skipLaeuft = false;
+		var altY = window.scrollY;
+		skip.addEventListener( 'click', function () {
+			var r = el.getBoundingClientRect();
+			var kopf = parseFloat( getComputedStyle( document.documentElement ).getPropertyValue( '--kv-header-h' ) ) || 0;
+			var nachOben = hoch;
+			skipLaeuft = true;
+			rastLaeuft = true;
+			window.clearTimeout( rastTimer );
+			if ( fahrt ) {
+				window.cancelAnimationFrame( fahrt );
+				fahrt = null;
+			}
+			window.scrollTo( { top: nachOben ? 0 : window.scrollY + r.bottom - kopf, behavior: 'smooth' } );
+			window.setTimeout( function () {
+				rastLaeuft = false;
+				skipLaeuft = false;
+				letzterRast = rastIndexBei( fortschritt() );
+			}, 1500 );
+			var ziel = nachOben ? null : el.nextElementSibling && el.nextElementSibling.querySelector( 'h1, h2, a, button, [tabindex]' );
+			if ( ziel ) {
+				window.setTimeout( function () {
+					ziel.focus( { preventScroll: true } );
+				}, 900 );
+			}
+		} );
+		function skipStand() {
+			var y = window.scrollY;
+			if ( Math.abs( y - altY ) > 2 && ! skipLaeuft ) {
+				hoch = y < altY;
+			}
+			altY = y;
+			var q = fortschritt();
+			skip.classList.toggle( 'is-weg', hoch ? q < 0.03 : q > 0.97 );
+			skip.setAttribute( 'aria-label', hoch ? 'Video überspringen, zum Seitenanfang' : 'Video überspringen, zum Inhalt darunter' );
+		}
+		window.addEventListener( 'scroll', skipStand, { passive: true } );
+	}
+
 	if ( 'scrollRestoration' in window.history ) {
 		window.history.scrollRestoration = 'manual';
 	}
-	if ( ! window.location.hash ) {
+	// Ausnahme: Wer im Video auf einen Link klickt und danach mit dem Zurück-Button zur
+	// Startseite kommt, landet wieder an dieser Stelle. Logo, Menü, Neuladen und Aufrufe
+	// von außen beginnen oben.
+	var merkKey = 'kvSvPos';
+	var navTyp = '';
+	try {
+		var nav = window.performance.getEntriesByType( 'navigation' )[ 0 ];
+		navTyp = nav ? nav.type : '';
+	} catch ( e ) {}
+	var gemerkt = null;
+	try {
+		gemerkt = JSON.parse( window.sessionStorage.getItem( merkKey ) || 'null' );
+	} catch ( e ) {}
+	if ( ! navTyp && window.performance && window.performance.navigation ) {
+		navTyp = window.performance.navigation.type === 2 ? 'back_forward' : ''; // ältere Safari
+	}
+	function stelleHer( y ) {
+		window.scrollTo( 0, y );
+		letzterRast = rastIndexBei( fortschritt() );
+		anstossen();
+	}
+	if ( gemerkt && navTyp === 'back_forward' && Date.now() - gemerkt.zeit < 3600000 ) {
+		var zielY = gemerkt.y;
+		stelleHer( zielY );
+		// Safari setzt die Position nach dem Laden teils noch einmal zurück: kurz nachziehen.
+		window.requestAnimationFrame( function () {
+			if ( Math.abs( window.scrollY - zielY ) > 2 ) {
+				stelleHer( zielY );
+			}
+		} );
+		window.addEventListener( 'load', function () {
+			if ( Math.abs( window.scrollY - zielY ) > 2 ) {
+				stelleHer( zielY );
+			}
+		} );
+	} else if ( ! window.location.hash ) {
 		window.scrollTo( 0, 0 );
 	}
+	try {
+		window.sessionStorage.removeItem( merkKey );
+	} catch ( e ) {}
+	el.addEventListener( 'click', function ( ev ) {
+		if ( ev.target.closest && ev.target.closest( 'a[href]' ) ) {
+			try {
+				window.sessionStorage.setItem( merkKey, JSON.stringify( { y: window.scrollY, zeit: Date.now() } ) );
+			} catch ( e ) {}
+		}
+	} );
+	// Aus dem Zurück-Cache des Browsers: Position bleibt erhalten, nur neu zeichnen.
+	// Safari holt die Seite beim Zurück oft unverändert aus dem Cache (bfcache), setzt
+	// dabei mit scrollRestoration 'manual' aber die Position nach oben: hier wiederherstellen.
+	window.addEventListener( 'pageshow', function ( ev ) {
+		if ( ! ev.persisted ) {
+			return;
+		}
+		var g = null;
+		try {
+			g = JSON.parse( window.sessionStorage.getItem( merkKey ) || 'null' );
+			window.sessionStorage.removeItem( merkKey );
+		} catch ( e ) {}
+		groesse();
+		if ( g && Date.now() - g.zeit < 3600000 ) {
+			stelleHer( g.y );
+		} else {
+			anstossen();
+		}
+	} );
 
 	groesse();
 	aktualisiere();

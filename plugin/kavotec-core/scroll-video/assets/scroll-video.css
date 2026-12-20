@@ -56,3 +56,13 @@
 .kv-sv__segmente i { display: block; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.15); }
 .kv-sv__segmente i.an { background: var(--kv-gelb); }
 .kv-sv__segmente + .screen-reader-text + .kv-sv__titel { margin-top: 0; }
+
+/* Überspringen: dezente Pille unten rechts, nur solange das Video läuft. */
+.kv-sv__skip { display: none; }
+.kv-sv--aktiv .kv-sv__skip:not([hidden]) { display: inline-flex; }
+.kv-sv--aktiv .kv-sv__skip { position: absolute; z-index: 3; right: var(--kv-rand); bottom: 1rem; align-items: center; gap: 0.4em; padding: 0.4rem 0.95rem; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 999px; background: rgba(0, 0, 0, 0.45); color: rgba(255, 255, 255, 0.72); font: inherit; font-size: var(--wp--preset--font-size--klein, 0.85rem); line-height: 1.2; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: color 0.2s, border-color 0.2s, background 0.2s, opacity 0.3s; }
+.kv-sv--aktiv .kv-sv__skip:hover, .kv-sv--aktiv .kv-sv__skip:focus-visible { color: #fff; border-color: rgba(255, 255, 255, 0.5); background: rgba(0, 0, 0, 0.7); }
+.kv-sv--aktiv .kv-sv__skip.is-weg { opacity: 0; pointer-events: none; }
+@media (max-width: 781px) {
+	.kv-sv--aktiv .kv-sv__phase { bottom: 4rem; }
+}

@@ -146,6 +146,7 @@ function kavotec_scroll_video_render(): string {
 			</li>
 			<?php endforeach; ?>
 		</ol>
+		<button type="button" class="kv-sv__skip" hidden>Überspringen</button>
 	</div>
 </section>
 	<?php
