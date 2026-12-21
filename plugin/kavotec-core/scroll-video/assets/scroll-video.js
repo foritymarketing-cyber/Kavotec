@@ -47,6 +47,7 @@
 	var standImg = [];
 	var standOk = [];
 	var p = 0;
+	var mitte = 0; // 0 = Auto oben (Seitenstart), 1 = Auto mittig (nur Hochformat).
 	var zuletzt = '';
 
 	el.classList.add( 'kv-sv--aktiv' );
@@ -155,16 +156,22 @@
 		var iw = img.naturalWidth;
 		var ih = img.naturalHeight;
 		// Desktop: ganz sichtbar und höchstens maxBreite breit, damit die Auflösung nicht auffällt.
-		// Hochformat: Bild etwas breiter als der Schirm, das Auto bleibt mittig und groß genug.
+		// Hochformat: Bild genau so breit wie der Schirm, damit das Auto nicht über den Rand ragt.
+		var hochformat = cw / ch < 1;
 		var s = set === cfg.sets.desktop
 			? Math.min( cw / iw, ch / ih, ( cfg.maxBreite * dpr ) / iw )
-			: ( cw / ch >= 1 ? Math.max( cw / iw, ch / ih ) : ( cw * 1.3 ) / iw );
+			: ( hochformat ? cw / iw : Math.max( cw / iw, ch / ih ) );
 		var w = iw * s;
 		var h = ih * s;
 		ctx.fillStyle = '#000';
 		ctx.fillRect( 0, 0, cw, ch );
 		var x = ( cw - w ) / 2;
 		var y = ( ch - h ) / 2;
+		if ( hochformat ) {
+			// Beim Seitenstart steht das Auto im oberen Drittel über dem Einleitungstext
+			// und gleitet mit Beginn des Scrollens in die Bildschirmmitte.
+			y = ch * ( 0.33 + 0.17 * mitte ) - h / 2;
+		}
 		ctx.imageSmoothingQuality = 'high';
 		ctx.drawImage( img, x, y, w, h );
 		if ( anteil > 0.02 ) {
@@ -236,8 +243,12 @@
 
 	function aktualisiere() {
 		p = fortschritt();
+		var k = Math.min( 1, Math.max( 0, p / cfg.introBis ) );
+		mitte = k * k * ( 3 - 2 * k );
 		ziel = Math.min( n - 1, Math.max( 0, zeitBei( p ) * cfg.fps ) );
-		intro.classList.toggle( 'is-weg', p > cfg.introBis );
+		// Hochformat: Text blendet aus, sobald das Auto Richtung Mitte zu gleiten beginnt.
+		var hoch = window.innerWidth < window.innerHeight;
+		intro.classList.toggle( 'is-weg', hoch ? mitte > 0.001 : p > cfg.introBis );
 		phasen.forEach( function ( li, i ) {
 			var z = cfg.phasen[ i ];
 			li.classList.toggle( 'is-aktiv', p >= z[ 0 ] && p <= z[ 1 ] );
@@ -255,7 +266,7 @@
 		var i = naechstesGeladenes( Math.floor( aktuell ) );
 		var schluessel = i + ':' + stand.map( function ( st ) {
 			return deckkraft( st, stand.indexOf( st ) ).toFixed( 2 );
-		} ).join( ',' ) + ':' + aktuell.toFixed( 2 );
+		} ).join( ',' ) + ':' + aktuell.toFixed( 2 ) + ':' + mitte.toFixed( 3 );
 		if ( i !== -1 && ( i !== gezeichnet || schluessel !== zuletzt ) ) {
 			zeichne( i );
 			gezeichnet = i;

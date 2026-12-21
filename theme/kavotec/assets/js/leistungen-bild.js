@@ -57,6 +57,14 @@
 		teile.forEach( function ( el ) { if ( el ) { el.classList.add( 'ist-sichtbar' ); } } );
 	}
 
+	// Wo der Browser scrollgesteuerte CSS-Animationen kann (Chrome, Safari 26+), läuft der Parallax
+	// komplett in CSS auf der Grafikkarte (style.css, animation-timeline). Das ist auf Handys flüssig,
+	// weil dort Scroll-Ereignisse beim Wischen nur verzögert ankommen. Sonst rechnet dieses Skript.
+	if ( window.CSS && CSS.supports && CSS.supports( 'animation-timeline: view()' ) ) {
+		sektion.classList.add( 'kv-lb--css' );
+		return;
+	}
+
 	// Parallax: Fortschritt 0 (Sektion kommt unten herein) bis 1 (Sektion verlässt oben den Bildschirm).
 	var geplant = false;
 	function aktualisiere() {

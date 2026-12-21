@@ -543,3 +543,24 @@ a { text-decoration: none; }
 .kv-kontaktband .kv-kontaktband__wege a { min-height: 0; padding: 0.5rem 1.05rem; font-size: 1.0625rem; font-weight: 600; }
 .kv-kontaktband .kv-kontaktband__inner { align-items: center; }
 .kv-kontaktband .kv-kontaktband__wege { align-self: center; }
+
+/* Einstiegs-Karten: Linktext weiß wie die Überschriften */
+.kv-einstieg .kv-pfeil { color: var(--kv-text); }
+.kv-einstieg:hover .kv-pfeil { color: var(--kv-gelb); }
+.kv-einstieg:hover h3 { color: var(--kv-text); }
+
+/* Parallax-Hintergründe per scrollgesteuerter CSS-Animation (flüssig auf Handys), siehe leistungen-bild.js / fachbetrieb-bild.js */
+@supports (animation-timeline: view()) {
+	.kv-lb--css { view-timeline-name: --kv-lb; view-timeline-axis: block; }
+	.kv-lb--css .kv-lb__ebene img { animation: kv-lb-leistungen linear both; animation-timeline: --kv-lb; animation-range: cover 0% cover 100%; }
+	.kv-lb--css.kv-fb .kv-lb__ebene img { animation-name: kv-lb-fachbetrieb; }
+}
+@keyframes kv-lb-leistungen {
+	0% { transform: translate3d(0, -12%, 0) scale(1.08); opacity: 1; }
+	60% { transform: translate3d(0, 2.4%, 0) scale(1.032); opacity: 1; }
+	100% { transform: translate3d(0, 12%, 0) scale(1); opacity: 0.3; }
+}
+@keyframes kv-lb-fachbetrieb {
+	0% { transform: translate3d(0, -15%, 0); }
+	100% { transform: translate3d(0, 15%, 0); }
+}
