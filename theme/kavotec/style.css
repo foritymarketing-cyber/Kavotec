@@ -512,9 +512,12 @@ a { text-decoration: none; }
 .kv-lb__ebene::after { content: ""; position: absolute; inset: 0;
 	background: linear-gradient(180deg, #000 0%, rgba(0,0,0,0.55) 18%, rgba(0,0,0,0.6) 82%, #000 100%), linear-gradient(90deg, rgba(0,0,0,0.55), rgba(0,0,0,0.25) 60%, rgba(0,0,0,0.55)); }
 .kv-lb .kv-section__kopf p { color: var(--kv-text); }
+.kv-lb .kv-section__kopf p a { color: #fff; font-weight: 700; }
+.kv-lb .kv-section__kopf p a:hover, .kv-lb .kv-section__kopf p a:focus-visible { color: var(--kv-gelb); }
 .kv-lb .kv-leistungen, .kv-lb .kv-leistungen li { border-color: rgba(255,255,255,0.22); }
 .kv-lb .kv-leistungen span { color: rgba(255,255,255,0.78); }
 .kv-lb .kv-leistungen a:hover { background: rgba(0,0,0,0.45); }
+.kv-lb .kv-leistungen a:hover strong, .kv-lb .kv-leistungen a:focus-visible strong { color: var(--kv-text); }
 .kv-lb--animiert .kv-lb__teil { opacity: 0; transform: translateY(2.5rem); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .kv-lb--animiert .kv-lb__teil.ist-sichtbar { opacity: 1; transform: none; }
 .kv-main { overflow-x: clip; }
@@ -564,3 +567,29 @@ a { text-decoration: none; }
 	0% { transform: translate3d(0, -15%, 0); }
 	100% { transform: translate3d(0, 15%, 0); }
 }
+
+/* Weiterführende Links auf der Startseite: weiß und fett, Hover gelb */
+.kv-main .kv-section__kopf p a, .kv-split__text a.kv-pfeil, .kv-bewertungen__fuss a.kv-pfeil { color: #fff; font-weight: 700; }
+.kv-main .kv-section__kopf p a:hover, .kv-main .kv-section__kopf p a:focus-visible, .kv-split__text a.kv-pfeil:hover, .kv-split__text a.kv-pfeil:focus-visible, .kv-bewertungen__fuss a.kv-pfeil:hover, .kv-bewertungen__fuss a.kv-pfeil:focus-visible { color: var(--kv-gelb); }
+.kv-main .kv-karriere a[href^="mailto:"] { color: #fff; font-weight: 600; }
+.kv-main .kv-karriere a[href^="mailto:"]:hover, .kv-main .kv-karriere a[href^="mailto:"]:focus-visible { color: var(--kv-gelb); }
+
+/* Flow-Buttons im Kontaktband (gleicher Effekt wie im Scroll-Video, Farben für den gelben Grund) */
+.kv-kontaktband .kv-kontaktband__wege a.kv-flow { position: relative; gap: 0.25rem; overflow: hidden; isolation: isolate; padding: 0.75rem 2rem; border: 1.5px solid rgba(17, 17, 17, 0.45); border-radius: 100px; background: transparent; color: #111; font-size: 1rem; font-weight: 600; transition: border-color 0.6s cubic-bezier(0.23, 1, 0.32, 1), border-radius 0.6s cubic-bezier(0.23, 1, 0.32, 1), color 0.6s cubic-bezier(0.23, 1, 0.32, 1), transform 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
+.kv-kontaktband .kv-kontaktband__wege a.kv-flow:hover, .kv-kontaktband .kv-kontaktband__wege a.kv-flow:focus-visible { background: transparent; border-color: transparent; border-radius: 12px; color: #fff; }
+.kv-kontaktband .kv-kontaktband__wege a.kv-flow:active { transform: scale(0.95); }
+.kv-flow .kv-flow__text { position: relative; z-index: 1; transform: translateX(-0.75rem); transition: transform 0.8s ease-out; }
+.kv-flow .kv-flow__kreis { position: absolute; z-index: 0; top: 50%; left: 50%; width: 1rem; height: 1rem; border-radius: 50%; background: #111; opacity: 0; transform: translate(-50%, -50%); transition: width 0.8s cubic-bezier(0.19, 1, 0.22, 1), height 0.8s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.8s cubic-bezier(0.19, 1, 0.22, 1); }
+.kv-flow .kv-flow__pfeil { position: absolute; z-index: 2; width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: left 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), right 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.kv-flow .kv-flow__pfeil--links { left: -25%; }
+.kv-flow .kv-flow__pfeil--rechts { right: 1rem; }
+.kv-flow:hover .kv-flow__text, .kv-flow:focus-visible .kv-flow__text { transform: translateX(0.75rem); }
+.kv-flow:hover .kv-flow__kreis, .kv-flow:focus-visible .kv-flow__kreis { width: 24rem; height: 24rem; opacity: 1; }
+.kv-flow:hover .kv-flow__pfeil--links, .kv-flow:focus-visible .kv-flow__pfeil--links { left: 1rem; }
+.kv-flow:hover .kv-flow__pfeil--rechts, .kv-flow:focus-visible .kv-flow__pfeil--rechts { right: -25%; }
+@media (prefers-reduced-motion: reduce) { .kv-flow, .kv-flow .kv-flow__text, .kv-flow .kv-flow__kreis, .kv-flow .kv-flow__pfeil { transition-duration: 0.01ms !important; } }
+.home .kv-split:not(.kv-fb) .kv-split__text .kv-eyebrow { color: var(--kv-leise); }
+/* Kontaktband: Grundzustand schwarz, Hover = gelber Grund mit dunklem Rand (Kreis füllt gelb) */
+.kv-kontaktband .kv-kontaktband__wege a.kv-flow { background: #000; border-color: #000; color: #fff; }
+.kv-kontaktband .kv-kontaktband__wege a.kv-flow:hover, .kv-kontaktband .kv-kontaktband__wege a.kv-flow:focus-visible { background: #000; border-color: rgba(17, 17, 17, 0.45); border-radius: 100px; color: #111; }
+.kv-kontaktband .kv-flow .kv-flow__kreis { background: var(--kv-gelb); }

@@ -35,6 +35,16 @@ add_action(
 				'strategy'  => 'defer',
 			)
 		);
+		wp_enqueue_script(
+			'kavotec-flow-button',
+			get_theme_file_uri( 'assets/js/flow-button.js' ),
+			array(),
+			(string) filemtime( get_theme_file_path( 'assets/js/flow-button.js' ) ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
 		if ( is_front_page() ) {
 			wp_enqueue_script(
 				'kavotec-leistungen-bild',

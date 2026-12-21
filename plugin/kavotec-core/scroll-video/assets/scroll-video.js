@@ -211,22 +211,38 @@
 		ctx.fillRect( x + w - rand, 0, cw - ( x + w - rand ), ch );
 	}
 
+	// Scroll-Fortschritt -> Videozeit. Zwischen zwei Haltepunkten weich anfahren und abbremsen,
+	// dazwischen gleichmäßig. Stops mit drittem Wert 1 sind Zwischenpunkte ohne Halt: Sie
+	// verteilen den Scrollweg innerhalb eines Abschnitts um (z. B. Drehung langsamer).
 	function zeitBei( p ) {
 		var s = cfg.stops;
 		for ( var k = 1; k < s.length; k++ ) {
 			if ( p <= s[ k ][ 0 ] ) {
-				var a = s[ k - 1 ];
-				var b = s[ k ];
-				var f = b[ 0 ] === a[ 0 ] ? 0 : ( p - a[ 0 ] ) / ( b[ 0 ] - a[ 0 ] );
-				// Am Haltepunkt weich anfahren und abbremsen, dazwischen gleichmäßig:
-				// so läuft jede Animation mit gleichbleibendem Tempo, ohne Spitze in der Mitte.
-				if ( a[ 1 ] !== b[ 1 ] ) {
-					var e = 0.2;
-					f = f < e ? ( f * f ) / ( 2 * e * ( 1 - e ) )
-						: f > 1 - e ? 1 - ( ( 1 - f ) * ( 1 - f ) ) / ( 2 * e * ( 1 - e ) )
-						: ( f - e / 2 ) / ( 1 - e );
+				var ia = k - 1;
+				var ib = k;
+				while ( ia > 0 && s[ ia ][ 2 ] ) {
+					ia--;
 				}
-				return a[ 1 ] + ( b[ 1 ] - a[ 1 ] ) * f;
+				while ( ib < s.length - 1 && s[ ib ][ 2 ] ) {
+					ib++;
+				}
+				var A = s[ ia ];
+				var B = s[ ib ];
+				if ( A[ 1 ] === B[ 1 ] || B[ 0 ] === A[ 0 ] ) {
+					return A[ 1 ];
+				}
+				var f = ( p - A[ 0 ] ) / ( B[ 0 ] - A[ 0 ] );
+				var e = 0.2;
+				f = f < e ? ( f * f ) / ( 2 * e * ( 1 - e ) )
+					: f > 1 - e ? 1 - ( ( 1 - f ) * ( 1 - f ) ) / ( 2 * e * ( 1 - e ) )
+					: ( f - e / 2 ) / ( 1 - e );
+				var pp = A[ 0 ] + ( B[ 0 ] - A[ 0 ] ) * f;
+				for ( var j = ia + 1; j <= ib; j++ ) {
+					if ( pp <= s[ j ][ 0 ] || j === ib ) {
+						var u = s[ j ][ 0 ] === s[ j - 1 ][ 0 ] ? 0 : ( pp - s[ j - 1 ][ 0 ] ) / ( s[ j ][ 0 ] - s[ j - 1 ][ 0 ] );
+						return s[ j - 1 ][ 1 ] + ( s[ j ][ 1 ] - s[ j - 1 ][ 1 ] ) * Math.max( 0, Math.min( 1, u ) );
+					}
+				}
 			}
 		}
 		return s[ s.length - 1 ][ 1 ];
@@ -391,9 +407,10 @@
 		var strecke = r.height - window.innerHeight;
 		var start = window.scrollY;
 		var ziel = start + r.top + cfg.rast[ idx ] * strecke;
-		var von = zeitBei( fortschritt() );
-		var bis = zeitBei( cfg.rast[ idx ] );
-		var dauer = Math.min( 1500, 380 + Math.abs( bis - von ) * 130 );
+		// Dauer nach Scrollweg: Abschnitte mit mehr Weg (z. B. die langsamere Drehung) dauern länger.
+		var s0 = cfg.stops;
+		var proSek = ( s0[ 2 ][ 0 ] - s0[ 1 ][ 0 ] ) / ( s0[ 2 ][ 1 ] - s0[ 1 ][ 1 ] );
+		var dauer = Math.min( 3800, 380 + Math.abs( cfg.rast[ idx ] - fortschritt() ) / proSek * 140 );
 		var t0 = null;
 		letzterRast = idx;
 		rastLaeuft = true;

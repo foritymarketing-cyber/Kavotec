@@ -140,7 +140,7 @@ function kavotec_scroll_video_render(): string {
 				<p class="kv-sv__text"><?php echo esc_html( $phase['text'] ); ?></p>
 				<p class="kv-sv__links">
 					<?php foreach ( $phase['links'] as $link ) : ?>
-					<a href="<?php echo esc_url( home_url( $link[1] ) ); ?>"><?php echo esc_html( $link[0] ); ?></a>
+					<a class="kv-flow" href="<?php echo esc_url( home_url( $link[1] ) ); ?>"><svg class="kv-flow__pfeil kv-flow__pfeil--links" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span class="kv-flow__text"><?php echo esc_html( $link[0] ); ?></span><span class="kv-flow__kreis" aria-hidden="true"></span><svg class="kv-flow__pfeil kv-flow__pfeil--rechts" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
 					<?php endforeach; ?>
 				</p>
 			</li>
