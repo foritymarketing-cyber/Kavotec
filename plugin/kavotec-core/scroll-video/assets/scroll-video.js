@@ -553,6 +553,9 @@
 		var hoch = false;
 		var skipLaeuft = false;
 		var altY = window.scrollY;
+		// Erst einblenden, sobald gescrollt wird (beim Öffnen der Seite noch unsichtbar).
+		var gescrollt = false;
+		skip.classList.add( 'is-weg' );
 		skip.addEventListener( 'click', function () {
 			var r = el.getBoundingClientRect();
 			var kopf = parseFloat( getComputedStyle( document.documentElement ).getPropertyValue( '--kv-header-h' ) ) || 0;
@@ -581,10 +584,11 @@
 			var y = window.scrollY;
 			if ( Math.abs( y - altY ) > 2 && ! skipLaeuft ) {
 				hoch = y < altY;
+				gescrollt = true;
 			}
 			altY = y;
 			var q = fortschritt();
-			skip.classList.toggle( 'is-weg', hoch ? q < 0.03 : q > 0.97 );
+			skip.classList.toggle( 'is-weg', ! gescrollt || ( hoch ? q < 0.03 : q > 0.97 ) );
 			skip.setAttribute( 'aria-label', hoch ? 'Video überspringen, zum Seitenanfang' : 'Video überspringen, zum Inhalt darunter' );
 		}
 		window.addEventListener( 'scroll', skipStand, { passive: true } );

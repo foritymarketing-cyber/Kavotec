@@ -84,3 +84,5 @@
 @media (prefers-reduced-motion: reduce) {
 	.kv-sv__links a.kv-flow, .kv-flow__text, .kv-flow__kreis, .kv-flow__pfeil { transition-duration: 0.01ms !important; }
 }
+/* Kein Blockabstand über dem Video: sonst sitzt die Bühne beim Laden 20 px tiefer als ihre Sticky-Position und der Überspringen-Button ragt über den Bildschirmrand */
+.wp-site-blocks > .kv-sv, .kv-sv { margin-block-start: 0 !important; }

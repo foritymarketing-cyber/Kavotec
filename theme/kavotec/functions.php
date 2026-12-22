@@ -45,6 +45,16 @@ add_action(
 				'strategy'  => 'defer',
 			)
 		);
+		wp_enqueue_script(
+			'kavotec-ablauf',
+			get_theme_file_uri( 'assets/js/ablauf.js' ),
+			array(),
+			(string) filemtime( get_theme_file_path( 'assets/js/ablauf.js' ) ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
 		if ( is_front_page() ) {
 			wp_enqueue_script(
 				'kavotec-leistungen-bild',

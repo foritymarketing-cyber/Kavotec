@@ -35,6 +35,16 @@
 	}
 	sektion.classList.add( 'kv-lb--animiert' );
 
+	// Titel und Beschreibung in eine Maske packen: der Text steigt beim Einblenden hinter einer Kante hoch.
+	Array.prototype.forEach.call( liste.querySelectorAll( 'a > strong, a > span' ), function ( el ) {
+		var innen = document.createElement( 'span' );
+		innen.className = 'kv-lb__maske';
+		while ( el.firstChild ) {
+			innen.appendChild( el.firstChild );
+		}
+		el.appendChild( innen );
+	} );
+
 	// Inhalte einblenden, sobald sie ins Bild kommen.
 	var teile = [ sektion.querySelector( '.kv-section__kopf' ) ].concat( Array.prototype.slice.call( liste.children ) );
 	teile.forEach( function ( el, i ) {
@@ -45,8 +55,11 @@
 	} );
 	if ( 'IntersectionObserver' in window ) {
 		var beob = new IntersectionObserver( function ( eintraege ) {
+			var k = 0;
 			eintraege.forEach( function ( e ) {
 				if ( e.isIntersecting ) {
+					// Was gleichzeitig hereinkommt, baut sich nacheinander auf.
+					e.target.style.setProperty( '--kv-d', ( k++ * 130 ) + 'ms' );
 					e.target.classList.add( 'ist-sichtbar' );
 					beob.unobserve( e.target );
 				}
