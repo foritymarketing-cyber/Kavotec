@@ -723,3 +723,16 @@ p.kv-eyebrow { display: none !important; }
 }
 
 .kv-einstieg:hover .kv-pfeil.kv-flow:not(:hover) { color: var(--kv-text); }
+
+/* Leistungsliste: gleiche Einrück-Animation beim Hovern wie bisher, aber per transform
+   statt padding, damit sich die Spaltenbreite nicht ändert und lange Texte
+   (z. B. bei Fahrzeugrestaurierung) nicht umbrechen (2026-12-23). */
+.kv-leistungen a:hover, .kv-leistungen a:focus-visible { padding-inline: 0; }
+.kv-leistungen a::before, .kv-leistungen a > strong { transition: transform 0.25s, color 0.25s; }
+.kv-leistungen a > span { transition: transform 0.25s; }
+.kv-leistungen a:hover::before, .kv-leistungen a:hover > strong,
+.kv-leistungen a:focus-visible::before, .kv-leistungen a:focus-visible > strong { transform: translateX(1rem); }
+.kv-leistungen a:hover > span, .kv-leistungen a:focus-visible > span { transform: translateX(-1rem); }
+@media (max-width: 900px) {
+	.kv-leistungen a:hover > span, .kv-leistungen a:focus-visible > span { transform: translateX(1rem); }
+}
