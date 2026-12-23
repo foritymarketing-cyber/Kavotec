@@ -702,16 +702,16 @@ p.kv-eyebrow { display: none !important; }
 }
 
 /* „Unfall gehabt?“ / „Auto lackieren lassen?“: Textlinks als Flow-Buttons wie im
-   Scroll-Video (weißer Rand, gelber Füllkreis beim Hover der ganzen Karte), 2026-12-23.
+   Scroll-Video (weißer Rand, gelber Füllkreis nur beim Hover über dem Button selbst), 2026-12-23.
    Spans per assets/js/flow-button.js; ohne JS bleibt der Textlink. */
 .kv-einstieg .kv-pfeil.kv-flow { position: relative; display: inline-flex; align-items: center; gap: 0.25rem; overflow: hidden; isolation: isolate; padding: 0.75rem 2.25rem 0.75rem 2rem; border: 1.5px solid rgba(255, 255, 255, 0.4); border-radius: 100px; background: transparent; color: var(--kv-text); font-size: 0.95rem; font-weight: 600; letter-spacing: 0; text-transform: none; line-height: 1.25; transition: border-color 0.6s cubic-bezier(0.23, 1, 0.32, 1), border-radius 0.6s cubic-bezier(0.23, 1, 0.32, 1), color 0.6s cubic-bezier(0.23, 1, 0.32, 1), transform 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
 .kv-einstieg .kv-flow .kv-flow__kreis { background: var(--kv-gelb); }
-.kv-einstieg:hover .kv-pfeil.kv-flow, .kv-einstieg:focus-visible .kv-pfeil.kv-flow { border-color: transparent; border-radius: 12px; color: #000; }
-.kv-einstieg:active .kv-pfeil.kv-flow { transform: scale(0.95); }
-.kv-einstieg:hover .kv-flow .kv-flow__text, .kv-einstieg:focus-visible .kv-flow .kv-flow__text { transform: translateX(0.75rem); }
-.kv-einstieg:hover .kv-flow .kv-flow__kreis, .kv-einstieg:focus-visible .kv-flow .kv-flow__kreis { width: 24rem; height: 24rem; opacity: 1; }
-.kv-einstieg:hover .kv-flow .kv-flow__pfeil--links, .kv-einstieg:focus-visible .kv-flow .kv-flow__pfeil--links { left: 1rem; }
-.kv-einstieg:hover .kv-flow .kv-flow__pfeil--rechts, .kv-einstieg:focus-visible .kv-flow .kv-flow__pfeil--rechts { right: -25%; }
+.kv-einstieg .kv-pfeil.kv-flow:hover, .kv-einstieg:focus-visible .kv-pfeil.kv-flow { border-color: transparent; border-radius: 12px; color: #000; }
+.kv-einstieg .kv-pfeil.kv-flow:active { transform: scale(0.95); }
+.kv-einstieg .kv-flow:hover .kv-flow__text, .kv-einstieg:focus-visible .kv-flow .kv-flow__text { transform: translateX(0.75rem); }
+.kv-einstieg .kv-flow:hover .kv-flow__kreis, .kv-einstieg:focus-visible .kv-flow .kv-flow__kreis { width: 24rem; height: 24rem; opacity: 1; }
+.kv-einstieg .kv-flow:hover .kv-flow__pfeil--links, .kv-einstieg:focus-visible .kv-flow .kv-flow__pfeil--links { left: 1rem; }
+.kv-einstieg .kv-flow:hover .kv-flow__pfeil--rechts, .kv-einstieg:focus-visible .kv-flow .kv-flow__pfeil--rechts { right: -25%; }
 
 /* Anruf-Button so weit rechts wie möglich (2026-12-23): Desktop ganz rechts in der Pille
    mit kleinem Abstand zum Rand, Handy direkt neben dem Menü-Knopf. */
@@ -721,3 +721,5 @@ p.kv-eyebrow { display: none !important; }
 	.kv-header__inner { gap: 0.35rem; padding-right: 8px; }
 	.kv-header__inner > .kv-nav { margin-left: 0.25rem; }
 }
+
+.kv-einstieg:hover .kv-pfeil.kv-flow:not(:hover) { color: var(--kv-text); }
