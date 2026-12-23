@@ -712,3 +712,12 @@ p.kv-eyebrow { display: none !important; }
 .kv-einstieg:hover .kv-flow .kv-flow__kreis, .kv-einstieg:focus-visible .kv-flow .kv-flow__kreis { width: 24rem; height: 24rem; opacity: 1; }
 .kv-einstieg:hover .kv-flow .kv-flow__pfeil--links, .kv-einstieg:focus-visible .kv-flow .kv-flow__pfeil--links { left: 1rem; }
 .kv-einstieg:hover .kv-flow .kv-flow__pfeil--rechts, .kv-einstieg:focus-visible .kv-flow .kv-flow__pfeil--rechts { right: -25%; }
+
+/* Anruf-Button so weit rechts wie möglich (2026-12-23): Desktop ganz rechts in der Pille
+   mit kleinem Abstand zum Rand, Handy direkt neben dem Menü-Knopf. */
+.kv-header__inner > .kv-header__phone { margin-left: auto; }
+.kv-header__inner { padding-right: 10px; }
+@media (max-width: 599px) {
+	.kv-header__inner { gap: 0.35rem; padding-right: 8px; }
+	.kv-header__inner > .kv-nav { margin-left: 0.25rem; }
+}
