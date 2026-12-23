@@ -86,3 +86,17 @@
 }
 /* Kein Blockabstand über dem Video: sonst sitzt die Bühne beim Laden 20 px tiefer als ihre Sticky-Position und der Überspringen-Button ragt über den Bildschirmrand */
 .wp-site-blocks > .kv-sv, .kv-sv { margin-block-start: 0 !important; }
+
+/* Handy: Leistungskarten kompakter und ganz unten, damit sie den Porsche nicht verdecken (2026-12-23).
+   Der Überspringen-Button wandert dafür nach oben rechts. */
+@media (max-width: 781px) {
+	.kv-sv--aktiv .kv-sv__phase { bottom: 0.75rem; padding: 0.85rem 1rem 0.95rem; border-radius: 16px; }
+	.kv-sv--aktiv .kv-sv__segmente { margin-bottom: 0.6rem; }
+	.kv-sv--aktiv .kv-sv__titel { font-size: 1.05rem; line-height: 1.25; }
+	.kv-sv--aktiv .kv-sv__text { font-size: 0.85rem; line-height: 1.45; margin-top: 0.3rem; }
+	.kv-sv--aktiv .kv-sv__links { flex-wrap: wrap; gap: 0.45rem; margin-top: 0.65rem; }
+	.kv-sv--aktiv .kv-sv__links a.kv-flow { padding: 0.5rem 2rem 0.5rem 1.1rem; font-size: 0.8rem; }
+	.kv-sv--aktiv .kv-sv__links .kv-flow__pfeil--rechts { right: 0.55rem; width: 0.85rem; height: 0.85rem; }
+	.kv-sv--aktiv .kv-sv__links .kv-flow__text { transform: none; }
+	.kv-sv--aktiv .kv-sv__skip { top: 0.75rem; bottom: auto; }
+}

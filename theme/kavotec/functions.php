@@ -55,6 +55,16 @@ add_action(
 				'strategy'  => 'defer',
 			)
 		);
+		wp_enqueue_script(
+			'kavotec-ueberschrift-fit',
+			get_theme_file_uri( 'assets/js/ueberschrift-fit.js' ),
+			array(),
+			(string) filemtime( get_theme_file_path( 'assets/js/ueberschrift-fit.js' ) ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
 		if ( is_front_page() ) {
 			wp_enqueue_script(
 				'kavotec-leistungen-bild',

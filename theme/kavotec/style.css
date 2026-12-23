@@ -680,3 +680,35 @@ p.kv-eyebrow { display: none !important; }
 	.kv-split[aria-labelledby="kv-warum-titel"] .kv-split__text { margin: -14rem 0 0 auto; width: min(36rem, 48%); }
 }
 .kv-split[aria-labelledby="kv-warum-titel"] h2 { margin-bottom: 2.25rem; }
+
+/* Handy: Überschriften ohne Silbentrennung mitten im Wort (2026-12-23).
+   Lange Wörter wie „Fahrzeuglackiererei“ passen durch kleinere Schrift in eine Zeile. */
+@media (max-width: 600px) {
+	h1, h2, h3, h4, .kv-hero h1, .kv-sv__titel, .kv-leistungen strong { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; word-break: normal; }
+	h1, .kv-hero h1 { font-size: clamp(1.6rem, 7.6vw, 2.4rem) !important; }
+	h2 { font-size: clamp(1.5rem, 7vw, 2.1rem); }
+	.kv-leistungen strong { font-size: clamp(1rem, 4.9vw, 1.2rem); overflow-wrap: normal; }
+}
+@media (max-width: 600px) {
+	h1 { max-width: none !important; }
+	.kv-sv__intro h1 { font-size: clamp(1.8rem, 9vw, 2.6rem) !important; }
+}
+
+/* Startseite „Unfall gehabt?“ / „Auto lackieren lassen?“ auf dem Handy:
+   ursprüngliches Aussehen, nur mehr Abstand zwischen den beiden Teilen (2026-12-23). */
+@media (max-width: 781px) {
+	.kv-einstiege .kv-einstieg:first-child { padding-bottom: var(--wp--preset--spacing--60); }
+	.kv-einstiege .kv-einstieg + .kv-einstieg { margin-top: var(--wp--preset--spacing--40); padding-top: var(--wp--preset--spacing--60); }
+}
+
+/* „Unfall gehabt?“ / „Auto lackieren lassen?“: Textlinks als Flow-Buttons wie im
+   Scroll-Video (weißer Rand, gelber Füllkreis beim Hover der ganzen Karte), 2026-12-23.
+   Spans per assets/js/flow-button.js; ohne JS bleibt der Textlink. */
+.kv-einstieg .kv-pfeil.kv-flow { position: relative; display: inline-flex; align-items: center; gap: 0.25rem; overflow: hidden; isolation: isolate; padding: 0.75rem 2.25rem 0.75rem 2rem; border: 1.5px solid rgba(255, 255, 255, 0.4); border-radius: 100px; background: transparent; color: var(--kv-text); font-size: 0.95rem; font-weight: 600; letter-spacing: 0; text-transform: none; line-height: 1.25; transition: border-color 0.6s cubic-bezier(0.23, 1, 0.32, 1), border-radius 0.6s cubic-bezier(0.23, 1, 0.32, 1), color 0.6s cubic-bezier(0.23, 1, 0.32, 1), transform 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
+.kv-einstieg .kv-flow .kv-flow__kreis { background: var(--kv-gelb); }
+.kv-einstieg:hover .kv-pfeil.kv-flow, .kv-einstieg:focus-visible .kv-pfeil.kv-flow { border-color: transparent; border-radius: 12px; color: #000; }
+.kv-einstieg:active .kv-pfeil.kv-flow { transform: scale(0.95); }
+.kv-einstieg:hover .kv-flow .kv-flow__text, .kv-einstieg:focus-visible .kv-flow .kv-flow__text { transform: translateX(0.75rem); }
+.kv-einstieg:hover .kv-flow .kv-flow__kreis, .kv-einstieg:focus-visible .kv-flow .kv-flow__kreis { width: 24rem; height: 24rem; opacity: 1; }
+.kv-einstieg:hover .kv-flow .kv-flow__pfeil--links, .kv-einstieg:focus-visible .kv-flow .kv-flow__pfeil--links { left: 1rem; }
+.kv-einstieg:hover .kv-flow .kv-flow__pfeil--rechts, .kv-einstieg:focus-visible .kv-flow .kv-flow__pfeil--rechts { right: -25%; }
